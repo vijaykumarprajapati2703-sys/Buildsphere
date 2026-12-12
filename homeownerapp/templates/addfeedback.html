@@ -1,0 +1,32 @@
+{% extends 'homeownerbase.html'%}
+{% load static %}
+
+{% block homeowner %}
+
+<div class="row">
+    <div class="col-12 col-sm-8 mx-auto shadow p-4">
+        <h3>Feedback for "{{ project.projectname }}"</h3>
+        <p>Contractor: <b>{{ project.contractor.name }}</b></p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Rating (out of 5)</label>
+                <select name="rating" class="form-control">
+                    {% for i in "12345" %}
+                    <option value="{{ i }}" {% if existing.rating|stringformat:"s" == i %}selected{% endif %}>{{ i }} Star{{ i|pluralize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Comment</label>
+                <textarea name="comment" rows="4" class="form-control">{% if existing %}{{ existing.comment }}{% endif %}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                {% if existing %}Update Feedback{% else %}Submit Feedback{% endif %}
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock%}

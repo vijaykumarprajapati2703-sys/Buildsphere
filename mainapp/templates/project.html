@@ -1,0 +1,134 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block title %}
+project
+{% endblock %}
+
+
+{% block main %}
+
+<div class="container-fluied" style="background-color: #0F172A;">
+  <div class="row " style="background-color: #0F172A;">
+    <h4 style="color: chocolate;" class="ms-5  mt-5" data-aos="fade-up">--EXCELLENCE IN CONSTRUCTION
+    </h4>
+    <h1 class="text-light fs-70 ms-5" data-aos="fade-up">Our Featured Projects
+    </h1>
+    <p class="text-light  ms-5 mt-4" data-aos="fade-up">Browse our portfolio of exceptional construction projects
+      spanning commercial,
+      residential,<br> and public sectors. Each project reflects our commitment to quality and innovation.
+
+    </p>
+    <div class="row my-5">
+      <div class="col-12 col-sm-11 mx-auto">
+        <div class="row">
+          <div class="col-12 col-sm-3">
+            <div class="card text-center p-4" style="background-color: #0F172A;" data-aos="fade-right">
+              <h1 style="color: chocolate;" class="text-center mt-4"><b>{{ completed_projects }}+</b></h1>
+              <b class="text-center text-light">Projects Completed</b>
+            </div>
+          </div>
+          <div class="col-12 col-sm-3">
+            <div class="card text-center p-4" style="background-color: #0F172A;" data-aos="flip-right">
+              <h1 style="color: chocolate;" class="text-center mt-4"><b>{{ years_experience }}+</b></h1>
+              <b class="text-center text-light">Years Experience
+
+              </b>
+            </div>
+          </div>
+          <div class="col-12 col-sm-3">
+            <div class="card text-center p-4" style="background-color: #0F172A;" data-aos="flip-left">
+              <h1 style="color: chocolate;" class="text-center mt-4"><b>{{ team_members }}+</b></h1>
+              <b class="text-center text-light">Expert Team Members
+
+              </b>
+            </div>
+          </div>
+          <div class="col-12 col-sm-3">
+            <div class="card text-center p-4" style="background-color: #0F172A;" data-aos="flip-left">
+              <h1 style="color: chocolate;" class="text-center mt-4"><b>{{ client_satisfaction }}%</b></h1>
+              <b class="text-center text-light">Client Satisfaction</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="row" style="background-color: #0F172A;">
+    <div class="col-12 col-sm-11 mx-auto">
+      <div class="row mt-5">
+        <div class="col-12 col-sm-4">
+          <div class="card rounded-4" data-aos="fade-right"><img src="{% static 'img/Modern-Office-Complex.jpg' %}"
+              alt="" class="rounded-4"></div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card rounded-4" data-aos="flip-up" data-aos="zoom-out"><img
+              src="{% static 'img/Luxury-Residential-Tower.jpg' %}" alt="" class="rounded-4 "></div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card rounded-5" data-aos="fade-left"><img
+              src="{% static 'img/Sustainable-Community-Center.jpg' %}" alt="" class="rounded-5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" style="background-color:#0F172A ;">
+  <div class="col-12 col-sm-11 mx-auto">
+    <div class="row mt-4 mb-4">
+      <div class="col-12 col-sm-4">
+        <div class="card rounded-4" data-aos="fade-right"><img src="{% static 'img/Industrial-Manufacturing-Hub.jpg' %}"
+            alt="" class="rounded-4"></div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="card rounded-4" data-aos="flip-up"><img src="{% static 'img/Waterfront-Hotel-Spa.jpg' %}" alt=""
+            class="rounded-4"></div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="card rounded-4" data-aos="fade-left"><img src="{% static 'img/Urban-Mixed-Use-Development.jpg' %}"
+            alt="" class="rounded-4"></div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<div class="row " data-aos="zoom-in" style="background-color:#0F172A;">
+  <div class="col-12 col-sm-8 mx-auto">
+    <h1 class="text-light text-center mt-5" data-aos="fade-up">Ready to Build Your Dream Project?
+  </h1>
+  <h6 class="text-light text-center" data-aos="fade-up">Let's discuss how our expertise can bring your vision to life.
+    Contact our team
+    today.
+
+  </h6> 
+  
+  </div>
+  <div class="row">
+    <div class="col-12 col-sm-2 mx-auto mt-5">
+      <a href="{% url 'contact'%}">
+    <button class="btn btn-warning  text-center text-light mt-2" ; co
+      data-aos="flip-up"> Get in touch</button>
+    </a>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+{% endblock %}

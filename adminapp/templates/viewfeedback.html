@@ -1,0 +1,53 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+
+<div class="row">
+    <div class="col-12 col-sm-12">
+        <h4>Feedback</h4>
+        <div class="table-responsive">
+        <table class="table mt-4">
+
+      <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>User Type</th>
+        <th>Rating</th>
+        <th>Message</th>
+        <th>Submitted On</th>
+        <th>Action</th>
+      </tr>
+      {% for f in feedbacks %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{f.name}}</td>
+        <td>{{f.email}}</td>
+        <td class="text-capitalize">{{f.usertype}}</td>
+        <td>
+            {% for i in "12345" %}
+                {% if forloop.counter <= f.rating %}
+                    <i class="fa-solid fa-star text-warning"></i>
+                {% else %}
+                    <i class="fa-regular fa-star text-warning"></i>
+                {% endif %}
+            {% endfor %}
+            &nbsp;({{f.rating}}/5)
+        </td>
+        <td>{{f.message}}</td>
+        <td>{{f.created_at}}</td>
+        <td>
+            <a href="{% url 'delfeedback' id=f.id %}" class="btn btn-danger" onclick="return confirm('Delete this feedback?');">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="8" class="text-center">No feedback has been submitted yet.</td>
+    </tr>
+    {% endfor%}
+        </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

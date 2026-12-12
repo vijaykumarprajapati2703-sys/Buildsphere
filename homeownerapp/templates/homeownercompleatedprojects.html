@@ -1,0 +1,33 @@
+{% extends 'homeownerbase.html'%}
+{% load  static %}
+
+{% block homeowner %}
+
+
+<h3>Compleated project</h3>
+{% if projects %}
+<div class="table-responsive">
+<table class="table">
+    <tr>
+       <th>S.No</th>
+        <th>Project Name</th>
+        <th>Contractor Name</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for p in projects %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{p.projectname}}</td>
+        <td>{{p.contractor.name}}</td>
+        <td><span class="btn btn-success">{{p.status}}</span></td>
+        <td><a href="{% url 'addfeedback' id=p.id %}" class="btn btn-outline-primary">Give Feedback</a></td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="text-center">You have no completed projects yet.</p>
+{% endif %}
+
+{% endblock%}

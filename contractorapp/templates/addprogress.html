@@ -1,0 +1,35 @@
+{% extends 'contractorbase.html' %}
+{% load static %}
+{% block contractor %}
+
+
+
+
+
+<h1> Progress Update<span class="text-primary"> {{projects.projectname}}</span></h1>
+<form method="post" enctype="multipart/form-data" class="w-75 mx-auto">
+        {% csrf_token %}
+
+        <div class="mb-3">
+                <label for="ut" class="form-label">Update text</label>
+                <textarea name="update_text" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+                <label for="f" class="form-label">Upload File</label>
+                <input type="file" name="image" id="f" class="form-control" required>
+
+        </div>
+        <div class="mb-3">
+                <label for="d" class="form-label">Progress percent</label>
+                <input type="number" value="{{projects.progress}}" name="progress_percent" id="d" class="form-control"
+                         required>
+        </div>
+        <div class="text-center">
+                <input type="submit" class="btn btn-success text-center" value="Submit">
+        </div>
+
+</form>
+
+
+
+{% endblock %}

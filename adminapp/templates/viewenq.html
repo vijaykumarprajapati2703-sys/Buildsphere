@@ -1,0 +1,47 @@
+
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+
+<div class="row">
+    <div class="col-12 col-sm-12">
+        <h4>Enquires</h4>
+        <div class="table-responsive">
+        <table class="table mt-4">
+
+      <tr>
+
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Contact No</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Message</th>
+        <th>Enquires Date</th>
+        <th>Action</th>
+      </tr>
+      {% for e in enqs %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{e.name}}</td>
+        <td>{{e.contactno}}</td>
+        <td>{{e.email}}</td>
+        <td>{{e.subject}}</td>
+        <td>{{e.messages}}</td>
+        <td>{{e.enqdate}}</td>
+        <td>
+            <a href="{% url 'delenq' id=e.id %}" class="btn btn-danger">Delete</a>
+        </td>
+        
+        
+    </tr>
+    {% endfor%}
+        </table>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
+   

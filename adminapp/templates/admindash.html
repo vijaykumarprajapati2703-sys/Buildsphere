@@ -1,0 +1,275 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+<div class="container-fluid position-relative overflow-hidden mt-4">
+    <!-- Particle background -->
+    <canvas id="dashboardParticles"></canvas>
+
+    <div class="row mb-4 position-relative" style="z-index: 2;">
+        <div class="col-12 col-sm-12">
+            <div class="p-3 rounded shadow text-white" style="background: linear-gradient(90deg, #ff4b4b, #ffbb33);">
+                <h3 class="mb-0" id="dash-greeting">Dashboard</h3>
+                <p class="mb-0" id="dash-clock"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard cards -->
+    <div class="row g-4 position-relative" style="z-index: 2;">
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card red-card glow-pulse rainbow-border">
+                <h5>Registered Homeowners</h5>
+                <a href="{% url 'managehomeowners' %}"><h2 class="shimmer-number">{{ th }}</h2></a>  </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card green-card glow-pulse rainbow-border">
+                <h5>Registered Contractors</h5>
+                <a href="{% url 'managecontractors' %}"><h2 class="shimmer-number">{{ tc }}</h2></a>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card yellow-card glow-pulse rainbow-border">
+                <h5>Total Projects</h5>
+                <h2 class="shimmer-number">{{ tp }}</h2>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card red-card glow-pulse rainbow-border">
+                <h5>Completed Projects</h5>
+                <h2 class="shimmer-number">{{ tcp }}</h2>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card green-card glow-pulse rainbow-border">
+                <h5>Ongoing Projects</h5>
+                <h2 class="shimmer-number">{{ trp }}</h2>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card yellow-card glow-pulse rainbow-border">
+                <h5>Delayed Projects</h5>
+                <h2 class="shimmer-number">{{ tdp }}</h2>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <a href="{% url 'viewenq' %}"><div class="card dashboard-card red-card glow-pulse rainbow-border">
+                <h5>Total Enquiries</h5>
+                <h2 class="shimmer-number">{{ enqs }}</h2>
+            </div></a>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card dashboard-card green-card glow-pulse rainbow-border">
+                <h5>Cancelled Projects</h5>
+                <h2 class="shimmer-number">{{ tcancelled }}</h2>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <a href="{% url 'viewfeedback' %}"><div class="card dashboard-card yellow-card glow-pulse rainbow-border">
+                <h5>All Feedback</h5>
+                <h2 class="shimmer-number">{{ total_feedback }}</h2>
+            </div></a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Glass cards with neon glow */
+    .dashboard-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        height: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        border-bottom: 5px solid;
+        position: relative;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 8px 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .dashboard-card h2 { 
+        margin-top: 10px; 
+        font-size: 2rem; 
+        position: relative;
+    }
+
+    .red-card { border-bottom-color: #ff4b4b; }
+    .green-card { border-bottom-color: #00e676; }
+    .yellow-card { border-bottom-color: #ffeb3b; }
+
+    /* Neon pulse animation */
+    .glow-pulse { animation: neonPulse 3s ease-in-out infinite; }
+
+    .red-card.glow-pulse { animation: neonRed 3s ease-in-out infinite; }
+    .green-card.glow-pulse { animation: neonGreen 3s ease-in-out infinite; }
+    .yellow-card.glow-pulse { animation: neonYellow 3s ease-in-out infinite; }
+
+    @keyframes neonRed {
+        0%,100% { box-shadow: 0 0 10px #ff4b4b, 0 0 20px #ff4b4b; }
+        50% { box-shadow: 0 0 25px #ff7f7f, 0 0 50px #ff4b4b; }
+    }
+    @keyframes neonGreen {
+        0%,100% { box-shadow: 0 0 10px #00e676, 0 0 20px #00e676; }
+        50% { box-shadow: 0 0 25px #66ff99, 0 0 50px #00e676; }
+    }
+    @keyframes neonYellow {
+        0%,100% { box-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b; }
+        50% { box-shadow: 0 0 25px #fff766, 0 0 50px #ffeb3b; }
+    }
+
+    /* Rainbow animated border */
+    .rainbow-border {
+        animation: rainbowBorder 8s linear infinite;
+    }
+
+    @keyframes rainbowBorder {
+        0% { border-bottom-color: #ff4b4b; }
+        14% { border-bottom-color: #ffbb33; }
+        28% { border-bottom-color: #00e676; }
+        42% { border-bottom-color: #33b5e5; }
+        56% { border-bottom-color: #aa66cc; }
+        70% { border-bottom-color: #ffeb3b; }
+        84% { border-bottom-color: #ff4444; }
+        100% { border-bottom-color: #ff4b4b; }
+    }
+
+    /* Shimmer number animation */
+    .shimmer-number {
+    background: linear-gradient(90deg, #fff, #00e676, #ffeb3b, #ff4b4b, #33b5e5);
+    background-size: 400% 100%;
+    -webkit-background-clip: text; /* For Chrome/Safari */
+    background-clip: text;         /* Standard property for Firefox and others */
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 5s ease-in-out infinite;
+    font-size: 2.5rem;
+}
+
+
+    @keyframes shimmer {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Particle canvas */
+    #dashboardParticles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+</style>
+
+<script>
+    function updateAdminGreetingClock() {
+        const now = new Date();
+        const hour = now.getHours();
+        let greeting = 'Good Evening';
+        if (hour < 12) { greeting = 'Good Morning'; }
+        else if (hour < 17) { greeting = 'Good Afternoon'; }
+        const g = document.getElementById('dash-greeting');
+        const c = document.getElementById('dash-clock');
+        if (g) { g.innerText = greeting + ', Admin!'; }
+        if (c) { c.innerText = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + ' | ' + now.toLocaleTimeString(); }
+    }
+    updateAdminGreetingClock();
+    setInterval(updateAdminGreetingClock, 1000);
+</script>
+
+<!-- Particles with hover interaction and colorful lines -->
+<script>
+    const canvas = document.getElementById('dashboardParticles');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const particlesArray = [];
+    const particleCount = 70;
+    const maxDistance = 120;
+
+    let mouse = { x: null, y: null, radius: 150 };
+
+    document.querySelectorAll('.dashboard-card').forEach(card => {
+        card.addEventListener('mouseenter', e => {
+            const rect = card.getBoundingClientRect();
+            mouse.x = rect.left + rect.width/2;
+            mouse.y = rect.top + rect.height/2;
+        });
+        card.addEventListener('mouseleave', e => { mouse.x = null; mouse.y = null; });
+    });
+
+    window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+        }
+        update() {
+            this.x += this.speedX; this.y += this.speedY;
+            if(this.x > width || this.x < 0) this.speedX *= -1;
+            if(this.y > height || this.y < 0) this.speedY *= -1;
+
+            if(mouse.x && mouse.y){
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if(distance < mouse.radius){
+                    this.x += dx * 0.01;
+                    this.y += dy * 0.01;
+                }
+            }
+        }
+        draw() {
+            ctx.fillStyle = 'rgba(255,255,255,0.15)';
+            ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill();
+        }
+    }
+
+    for(let i=0;i<particleCount;i++){ particlesArray.push(new Particle()); }
+
+    function connectParticles() {
+        for(let a=0;a<particlesArray.length;a++){
+            for(let b=a;b<particlesArray.length;b++){
+                let dx = particlesArray[a].x - particlesArray[b].x;
+                let dy = particlesArray[a].y - particlesArray[b].y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if(distance < maxDistance){
+                    const gradient = ctx.createLinearGradient(particlesArray[a].x, particlesArray[a].y, particlesArray[b].x, particlesArray[b].y);
+                    gradient.addColorStop(0, `hsla(${Math.random()*360}, 100%, 50%, ${1 - distance/maxDistance})`);
+                    gradient.addColorStop(1, `hsla(${Math.random()*360}, 100%, 50%, ${1 - distance/maxDistance})`);
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 0.7;
+                    ctx.beginPath();
+                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0,0,width,height);
+        particlesArray.forEach(p => { p.update(); p.draw(); });
+        connectParticles();
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+
+{% endblock %}

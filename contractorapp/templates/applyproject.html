@@ -1,0 +1,49 @@
+{% extends 'contractorbase.html' %}
+
+{% block contractor %}
+
+<h3>Application for project</h3>
+<h5 class="text-muted">{{ project.projectname }}</h5>
+
+{% if project.gallery_images.all %}
+<div class="mb-3">
+    <label class="form-label d-block">Project Gallery</label>
+    {% for img in project.gallery_images.all %}
+    <a href="{{ img.image.url }}" target="_blank"><img src="{{ img.image.url }}" alt="" height="90" style="margin:4px; border-radius:6px;"></a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="roe">
+    <div class="col-12 col-sm-10 mx-auto">
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+            <div class="mb-3">
+
+                <label for="pro" class="form-label">Proposal Text</label>
+                <textarea name="proposal_text" id="pro" class="form-control" required></textarea>
+            </div>
+            <div class="mb-3">
+
+                <label for="design" class="form-label">Upload Design File</label>
+                <input type="file" name="design_file" id="design" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="budget"  class="form-label">Estimated Budget</label>
+                <input type="number" name="estimated_budget" step="0.01" id="budget" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="duration" class="form-label">Estimated Duration</label>
+                <input type="number" name="estimated_duration" id="duration" class="form-control" required>
+            </div>
+            <button class="btn btn-success" value="submit">Submit</button>
+
+        </form>
+
+
+
+    </div>
+</div>
+
+        {% endblock %}

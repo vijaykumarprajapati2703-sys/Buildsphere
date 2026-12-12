@@ -1,0 +1,316 @@
+
+  body {
+    overflow-x: hidden !important;
+}
+
+.vijay
+{
+
+    background-image:url('../img/realty2.png') !important;
+    background-size: cover !important;
+
+}
+  
+.av
+{
+    background-image: url('../img/g5.jpg') !important;
+}
+
+
+
+.dadu
+{
+
+
+background-image:url('../img/construction-worker.jpg') !important;
+
+
+}
+.radha
+
+{ 
+    background-color: #0F172A !important;
+} 
+.footer p a
+{
+    text-decoration: none ! important ;
+}
+.amar
+{
+
+    background-color: #0F172A !important;
+}
+.footer
+{
+background-color:#0F172A !important; 
+
+}
+.Arti
+{
+background-color: #0F172A !important;
+}
+.man
+{
+
+background-color: #f3f4f6 !important;
+
+
+}
+.radha
+{
+    background-color: #ff6900 !important;
+}
+.aman
+{
+    background-color: #FF6900 !important;
+}
+
+.sun
+{
+
+background-color: #FFF3E9 !important;
+
+}
+.vimal:hover  img
+{
+transform: scale(1.5) ! important;
+overflow: hidden !important;
+}
+
+
+.btn,
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  transition: all 0.15s ease !important;
+  cursor: pointer !important;
+}
+
+
+.btn:active,
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+input[type="reset"]:active {
+  transform: translateY(3px) scale(0.97) !important;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.2) !important;
+  filter: brightness(0.95) !important;
+}
+
+
+.btn:focus,
+button:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3) !important;
+}
+
+
+.btn:disabled:active,
+button:disabled:active {
+  transform: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+
+
+.card[role="button"]:active,
+.card.clickable:active,
+.login-card:active {
+  transform: translateY(4px) scale(0.98) !important;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.15) !important;
+}
+
+@media (max-width: 768px) {
+  .outer .row > div[style*="height:600px"],
+  .outer .row > div[style*="height: 600px"] {
+    height: auto !important;
+  }
+}
+
+
+  
+  .u1
+  {
+background-size: cover !important;
+overflow: hidden !important;
+
+  }
+
+
+.footer-social i {
+    font-size: 20px;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover i {
+    color: #ffc107;
+}  
+
+
+
+.u1
+{
+
+  font-size: clamp(1.75rem, 6vw, 70px) !important;
+  color: #FF6900 !important;
+  font-weight: bold !important;
+  background-color: #FFF3E9 !important;
+}
+
+.u2
+{
+
+  font-size: clamp(1.75rem, 5vw, 70px) !important;
+
+  font-weight: bold !important;
+}
+
+.gallery-img {
+  height: 400px;
+  width: 450px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 1%;
+}
+
+.gallery-card {
+  border-radius: 5%;
+  overflow: hidden;
+}
+
+@media (max-width: 575.98px) {
+  .gallery-img {
+    height: 260px;
+  }
+}
+
+.hero-title {
+  font-size: clamp(2rem, 7vw, 80px);
+  margin-top: clamp(2rem, 10vw, 200px);
+}
+
+.stat-card {
+  background-color: #FFE3CE;
+  border-bottom: 5px solid #ff6900;
+  box-shadow: 7px 7px 7px grey;
+  padding: 1rem 0.5rem;
+  min-height: 150px;
+}
+
+.stat-number {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin: 0.5rem 0;
+}
+
+/* ===== Global responsive helpers ===== */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+@media (max-width: 767.98px) {
+  /* neutralize large fixed inline heights used across landing pages
+     (hero sections, showcase blocks) so content isn't clipped on phones */
+  [style*="height:600px"],
+  [style*="height: 600px"],
+  [style*="height:500px"],
+  [style*="height: 500px"],
+  [style*="height:400px"],
+  [style*="height: 400px"],
+  [style*="height:610px"],
+  [style*="height: 610px"] {
+    height: auto !important;
+    min-height: 260px;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+
+  /* fixed 600px-wide thumbnail images (detail pages) were overflowing
+     every phone screen since inline width beats a plain img{} rule */
+  [style*="width: 600px"],
+  [style*="width:600px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 768.02px) {
+  /* keep the original desktop thumbnail sizing untouched */
+  [style*="width: 600px"],
+  [style*="width:600px"] {
+    object-fit: cover;
+  }
+}
+.eye-btn {
+  position: absolute !important;
+  right: 10px  !important;
+  top: 20% !important;
+  transform: translateY(-50%) !;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 16px;
+}
+
+/* Hover "view gallery" eye overlay on the last project image */
+.gallery-view-link {
+  text-decoration: none;
+  display: block;
+}
+
+.gallery-view-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-view-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65); /* navy tint */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  border-radius: inherit;
+}
+
+.gallery-view-overlay i {
+  font-size: 1.8rem;
+  color: #FF6900;
+}
+
+.gallery-view-overlay span {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.gallery-view-card:hover .gallery-view-overlay,
+.gallery-view-card:focus-within .gallery-view-overlay {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  /* touch devices: keep the hint always visible instead of relying on hover */
+  .gallery-view-overlay {
+    opacity: 1;
+    background: rgba(15, 23, 42, 0.35);
+  }
+  .gallery-view-overlay span {
+    font-size: 0.85rem;
+  }
+}

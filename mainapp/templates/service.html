@@ -1,0 +1,327 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block title %}
+service
+{% endblock %}
+
+
+{% block main %}
+
+<style>
+  .card:hover
+  {
+    transform: translateY(-30px);
+    transition:0.5s ease ;
+  }
+</style>
+<div class="container-fluied ">
+
+  <div class="row py-5" style="background-color: #FFF3E9;">
+    <div class="card text-center" style="background-color: #FFF3E9;  border: none;">
+      <h5 style="color: chocolate;" class="mt-2" data-aos="fade-up">PROFESSIONAL CONSTRUCTION SERVICES
+
+      </h5>
+    </div>
+    <h1 class="text-center" data-aos="fade-right"><b class="fs-60">Building <span
+          style="color: chocolate;">Excellence,</span>
+      </b>
+    </h1>
+    <h1 class="text-center" data-aos="fade-left"><b  class="fs-60">Crafting <span
+          style="color: chocolate;">Dreams</span>
+      </b>
+    </h1>
+    <p class="text-center" data-aos="flip-up">We offer comprehensive construction solutions tailored to your unique
+      needs, <br>delivered
+      with exceptional craftsmanship and attention to every detail.
+    </p>
+
+<div class="col-12 col-sm-5 mx-auto">
+      <button class=" btn text-light btn-center btn-lg ms-5" style="background-color: chocolate;"
+      data-aos="flip-right">Explore service ></button>
+    <button class=" btn  btn-outline-success btn-lg ms-5" 
+      data-aos="flip-right">Request to Quote
+      ></button>
+
+</div>
+  </div>
+  <div class="row  mt-5" style="background-color: #0F172A;" data-aos="zoom-in">
+    <h5 style="color: chocolate;" class="text-center">--OUR SERVICES
+    </h5>
+    <h1 class="text-light text-center">Comprehensive Construction Solutions
+    </h1>
+    <h5 class="text-center text-light">We offer a wide range of construction services tailored to meet the unique needs
+      of each project,delivered with exceptional craftsmanship <br> and attention to detail.
+
+    </h5>
+  </div>
+  <div class="row mt-5">
+    <div class="col-12 col-sm-11 mx-auto">
+      <div class="row">
+        <div class="col-12 col-sm-4">
+          <div class="card border-3 shadow"  data-aos="fade-right">
+            <img src="{% static 'img/abc.jpeg' %}" alt="" style="height: 100px ; width: 100px;">
+            <h3 class="ms-3">Residential Construction
+            </h3>
+            <p class="ms-3">From custom homes to multi-family units, we build comfortable, energy-efficient residential
+              spaces
+              designed for modern living.
+
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Custom Home Building
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Multi-Family Housing</p>
+
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Energy-Efficient Design</p>
+
+            <h6><a href="{% url 'detail' %}" style="text-decoration: none; color: chocolate;" class="ms-3">Learn more <i
+                  class="fa-solid fa-arrow-right"></i></a></h6>
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card  border-3 shadow"  data-aos="flip-up"><img
+              src="{% static 'img/download.jpeg' %}" alt="" style="height: 100px;width: 100px;">
+            <h3 class="ms-3">Commercial Buildings
+            </h3>
+            <p class="ms-3">Office spaces, retail and contstruction centers, and industrial facilities built to the highest standards of
+              quality and
+              functionality.
+
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate; "></i>Office Complexes
+
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Retail & Hospitality
+            </p>
+
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Industrial Facilities
+            </p>
+            <h6><a href="{% url 'detail2' %}" style="text-decoration: none; color: chocolate;" class="ms-3">Learn more <i
+                  class="fa-solid fa-arrow-right"></i></a></h6>
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card  border-3 shadow" data-aos="fade-left">
+            <img src=" {% static 'img/images.jpeg' %}" alt="" style="height: 100px; width: 100px;">
+            <h3 class="ms-3">Interior Design
+            </h3>
+            <p class="ms-3">Transform your space with our expert interior design services, creating environments that
+              inspire and idol for the man 
+              delight.
+
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Space Planning
+
+
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Custom Furnishings
+
+            </p>
+
+            <p><i class="fa-solid fa- ms-3" style="color: chocolate;"></i>Material Selection
+
+            </p>
+
+
+
+            <h6><a href="{% url 'detail3' %}" style="text-decoration: none; color: chocolate;" class="ms-3">Learn more <i
+                  class="fa-solid fa-arrow-right"></i></a></h6>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mt-5">
+        <div class="col-12 col-sm-4">
+          <div class="card  border-3 shadow" data-aos="flip-right">
+            <img src="{% static 'img/hamer.jpeg' %}" alt="" style="height: 100px; width: 100px;">
+            <h3 class="ms-3">Renovation & Remodeling
+            </h3>
+            <p class="ms-3">Breathe new life into existing structures with our comprehensive renovation and remodeling
+              services.</p>
+
+
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Kitchen & Bath Remodels
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Historic Renovations
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Commercial Retrofits
+            </p>
+            <h6><a href="{% url 'detail4' %}" style="text-decoration: none; color: chocolate;" class="ms-3">Learn more <i
+                  class="fa-solid fa-arrow-right"></i></a></h6>
+
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card  border-3 shadow"  data-aos="fade-up">
+            <img src="{% static 'img/try.jpeg' %}" alt="" style="height: 100px; width: 100px; background-color: #FF6900;">
+            <h3>Architectural Design
+
+            </h3>
+            <p class="ms-3">Innovative architectural solutions that balance aesthetics, functionality, and
+              sustainability.
+
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Concept Development
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>3D Visualization
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Office Complexes </p>
+            <h6><a href="{% url 'detail5' %}" style="text-decoration: none; color: chocolate;" class="ms-3">Learn more <i
+                  class="fa-solid fa-arrow-right"></i></a></h6>
+
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card shadow"  data-aos="flip-left"><img
+              src=" {% static 'img/Writing_Pad.png' %}" alt="" style="height: 100px; width: 100px;">
+            <h3 class="ms-3">Construction Management
+
+            </h3>
+            <p class="ms-3">Expert oversight of your project from concept to completion, ensuring efficiency and quality
+              at every stage.
+
+            </p>
+
+
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Project Planning
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Budget Management
+            </p>
+            <p><i class="fa-solid fa-check ms-3" style="color: chocolate;"></i>Quality Control
+            </p>
+            <h6><a href="{% url 'detail6' %}" style="text-decoration: none; color: chocolate;" class="ms-3">Learn more <i
+                  class="fa-solid fa-arrow-right"></i></a></h6>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="row mt-3" style="background-color: #FFF3E9;">
+
+
+
+    <div class="row">
+      <div class="col-12 col-sm-10 mx-auto">
+        <div class="row">
+          <div class="col-12 col-sm-7 mb-5">
+            <h4 style="color: chocolate;" class="mt-5" data-aos="fade-up">--FEATURED SERVICE
+            </h4>
+            <h1 data-aos="flip-right"><b>Sustainable Building Practices</b>
+
+            </h1>
+            <p data-aos="zoom-in">We're committed to environmentally responsible construction. Our sustainable building
+              practices incorporate
+              the latest green technologies and materials to minimize environmental impact while maximizing energy
+              efficiency and occupant comfort.
+
+            </p>
+            <h4 data-aos="fade-right"><i class="fa-solid fa-sun" style="color: chocolate;"></i> Energy Efficiency
+              </h5>
+              <p class="ms-3" data-aos="fade-left">Solar integration and passive design strategies
+
+              </p>
+              <h5 data-aos="fade-right"><i class="fa-solid fa-droplet " style="color: chocolate;"></i>Water Conservation
+              </h5>
+              <p class="ms-3" data-aos="flip-left">Rainwater harvesting and low-flow fixtures
+
+              </p>
+              <h5 data-aos="fade-right"><i class="fa-solid fa-recycle" style="color: chocolate;" ></i>Recycled Materials
+              </h5>
+              <p class="ms-3" data-aos="fade-left">Responsibly sourced and eco-friendly building materials
+
+              </p>
+              <a href="{% url 'green' %}"><button class="btn btn-success" data-aos="flip-up">Learn About our Green initiatives <i class="fa-solid fa-arrow-right"
+                  style="color: chocolate; "></i> </button></a>
+          </div>
+          <div class="col-12 col-sm-5 mt-5"> 
+            <div class="card  mt-5"> <img src="{% static 'img/Sustainable-Community-Center.jpg' %}" alt=""
+               data-aos="zoom-in" data-aos="fade-left" ></div>
+           </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+  <div class="row py-5">
+    <h4 class="text-center" style="color: chocolate;" data-aos="fade-up mt-5">--OUR PROCESS--
+    </h4>
+    <h1 class="text-center" data-aos="fade-right">How We Bring Your Vision to Life
+    </h1>
+    <p class="text-center" data-aos="fade-left">We follow a proven methodology to ensure your project is completed on time, within budget,
+      and exceeds your expectations.
+
+    </p>
+  </div>
+
+  <div class="row py-5">
+    <div class="col-12 col-sm-11 mx-auto">
+      <div class="row">
+        <div class="col-12 col-sm-3">
+          <div class="card text-center shadow" style="background-color:#FFF3E9;" data-aos="fade-right">
+            <i class="fa-solid fa-mug-hot fa-3x text-center mt-5" style="color: chocolate;"></i>
+<h4>Consultation</h4>
+<p>We discuss your vision, requirements, and expectations to establish project scope.
+
+</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card shadow" style="background-color: #FFF3E9;" data-aos="flip-right">
+            <i class="fa-solid fa-pen-to-square fa-3x  text-center mt-5" style="color: chocolate;"></i>
+            <h4 class="text-center">Design & Planning
+</h4><p class="text-center">Our architects and designers create detailed plans based on your requirements.
+
+</p>
+
+
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card shadow" style="background-color: #FFF3E9;" data-aos="flip-left">
+            <i class="fa-solid fa-wrench fa-3x mt-5" style="color: chocolate;"></i>
+<h4 class="text-center">Construction
+</h4>
+<p class="text-center">Our skilled teams execute the project with precision and quality craftsmanship.
+
+</p>
+
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card shadow" style="background-color: #FFF3E9;" data-aos="fade-left">
+            <i class="fa-solid fa-circle-check fa-3x mt-5" style="color: chocolate;"></i>
+          <h4 class="text-center">Completion</h4>
+          <p class="text-center">Final inspections ensure everything meets our high standards before handover.
+
+</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    </div>
+  
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+{% endblock %}

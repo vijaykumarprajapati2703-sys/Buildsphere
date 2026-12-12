@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+  body {
+    background: linear-gradient(135deg, #0F172A, #0D6EFD);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .register-card {
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1); /* frosted glass */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+  }
+  .register-left {
+    background: rgba(22, 160, 133, 0.85); /* semi-transparent green */
+    color: #fff;
+    padding: 40px 30px;
+  }
+  .register-left h1 {
+    font-weight: 700;
+  }
+  .register-right {
+    padding: 40px 30px;
+    background: transparent;
+    color: white;
+  }
+  .brand-logo {
+    display: block;
+    margin: 0 auto 20px;
+  }
+  .text-shadow {
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+  }
+  .form-control, .form-select {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+  }
+  .form-control::placeholder {
+    color: #ddd;
+  }
+  label {
+    color: #fff;
+  }
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9 mt-5 mb-5">
+      <div class="card register-card">
+        <div class="row g-0">
+          
+          <!-- Left Section -->
+          <div class="col-12 col-md-5 register-left d-flex flex-column justify-content-between">
+            <div>
+              <h1 class="mb-3">Join Us Today</h1>
+              <p class="mb-5">Register now to explore exclusive construction services and smart project management tools.</p>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex align-items-center mb-3">
+                <div class="bg-light rounded-circle d-flex justify-content-center align-items-center" style="width:60px; height:60px;">
+                  <i class="bi bi-people-fill text-success fs-3"></i>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0">Multiple Roles</h6>
+                  <small>Register as Contractor or Homeowner</small>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <div class="bg-light rounded-circle d-flex justify-content-center align-items-center" style="width:60px; height:60px;">
+                  <a href="{% url 'login' %}" class="text-success fw-bold text-decoration-none">Login</a>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0">Already Registered?</h6>
+                  <small>Sign in to continue</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Section -->
+          <div class="col-12 col-md-7 register-right">
+            <div class="text-center">
+              <img src="{% static 'img/BuildSphere_badge_full.png' %}" alt="Logo" style="height: 150px;" class="brand-logo">
+              <h2 class="fw-bold text-shadow">Create Your Account</h2>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+              {% for m in messages %}
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                  {{m}}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            <!-- Register Form -->
+            <form method="POST" class="mt-4">
+              {% csrf_token %}
+              
+              <div class="mb-3">
+                <label for="n" class="form-label fw-bold">Name</label>
+                <input type="text" name="name" id="n" class="form-control" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="cn" class="form-label fw-bold">Contact No</label>
+                <input type="number" name="contactno" id="cn" class="form-control" placeholder="Enter your contact number" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="em" class="form-label fw-bold">Email</label>
+                <input type="email" name="email" id="em" class="form-control" placeholder="Enter your email address" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="utype" class="form-label fw-bold">User Type</label>
+                <select class="form-select" id="utype" name="usertype" required>
+                  <option value="" disabled selected class="text-dark"><b>Select user type</b></option>
+                  <option value="contractor" class="text-dark">Contractor</option>
+                  <option value="homeowner" class="text-dark">Homeowner</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label fw-bold">Password</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Create a password" required>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow">Register</button>
+
+              <p class="text-center mt-3">
+                Already have an account?
+                <a href="{% url 'login' %}" class="text-decoration-none fw-bold text-info">Sign In</a>
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

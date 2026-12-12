@@ -1,0 +1,51 @@
+{% extends 'contractorbase.html' %}
+{% load static %}
+
+{% block contractor %}
+
+<h1>contractor Assigned project</h1>
+{% if projects %}
+<div class="table-responsive">
+<table class="table">
+    <tr>
+        <th>S.No</th>
+        <th>Project Name</th>
+        <th>Homeowner Name</th>
+        <th>Project status</th>
+        <th>Progress(in %)</th>
+        <th>Start Dates</th>
+        <th>Action</th>
+
+
+    </tr>
+    {% for p in projects %}
+
+    <tr>
+
+        <td>{{forloop.counter}}</td>
+        <td>{{p.projectname}}</td>
+        <td>{{p.homeowner.name}}</td>
+        <td>{{p.status}}</td>
+        <td>{{p.progress}}</td>
+        <td>{{p.start_date}}</td>
+        <td>
+            <a href="{% url 'addprogress' id=p.id %}" class="btn btn-primary">Add Progress</a>
+            <a href="{% url 'contractorchat' id=p.id %}" class="btn btn-success">Chat</a>
+            <a href="{% url 'reporthomeowner' id=p.id %}" class="btn btn-outline-danger">Report</a>
+
+        </td>
+
+    </tr>
+
+
+    {% endfor %}
+
+
+</table>
+</div>
+
+
+{% else %}
+<p class="text-center mt-4">NO project Assigned you yet</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'contractorbase.html' %}
+{% load static %}
+
+{% block contractor %}
+
+
+
+
+
+
+<h3>Home owner Profile</h3>
+
+<div class="row">
+    <div class="col-12 col-sm-4 mx-auto">
+        <div class="card-header text-center" style="box-shadow:7px 7px 7px lightgrey; background-color: bisque;">
+
+            {% if contractor.picture %}
+            <img src="{{contractor.picture.url}}" alt="" height="100px" width="100px" class="border rounded-circle">
+            {% else %}
+            <img src="{% static 'admin/assets/images/user/avatar-2.jpg' %}" alt="" height="100px" width="100px" class="border rounded-circle">
+
+            {% endif%}
+
+        </div>
+        <div class="card-body text-center" style="box-shadow: 7px 7px 7px lightgrey; background-color: bisque;">
+            <h3>{{contractor.name}}</h3>
+            <p>
+
+                Contact no :{{contractor.contactno}}
+                <br>
+                Email: {{contractor.email}}
+                <br>
+                Address: {{contractor.address}}
+                <br>
+                Bio: {{contractor.bio}}
+
+
+
+
+
+                </hp>
+
+        </div>
+        <div class="card-footer text-center text-center">
+            <a href="{% url 'contractoredit' %}" class="btn btn-success">Update profile</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}

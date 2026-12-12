@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Residential Buildings
+{% endblock %}
+
+{% block main %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container my-5">
+    <h1 class="text-center mb-5">Residential Buildings</h1>
+
+    <!-- Types of Residential Buildings -->
+    <h2 class="mb-4">1. Types of Residential Buildings</h2>
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow">
+                <img src="{% static 'img/si.jpg' %}" class="card-img-top" alt="Single Family Home" style="height: 200px;">
+                <div class="card-body">
+                    <h5 class="card-title">Single-Family Homes</h5>
+                    <p class="card-text">Designed for one family, often standalone structures with a garden, garage, or yard. Examples: Bungalows, Villas, Cottages.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow">
+                <img src="{% static 'img/m1.jpeg' %}" class="card-img-top" alt="Multi Family Home" style="height: 200px;">
+                <div class="card-body">
+                    <h5 class="card-title">Multi-Family Homes</h5>
+                    <p class="card-text">Designed for multiple families, with separate units. Examples: Apartments, Condominiums, Duplexes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow">
+                <img src="{% static 'img/h1.jpg' %}" class="card-img-top" alt="High Rise Building" style="height: 200px;">
+                <div class="card-body">
+                    <h5 class="card-title">High-Rise Residential Buildings</h5>
+                    <p class="card-text">Tall structures with many floors, elevators, parking, and security. Common in urban areas. Example: Skyscraper apartments.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Components -->
+    <h2 class="mt-5 mb-4">2. Key Components</h2>
+    <div class="row g-4">
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Foundation</h5>
+                    <p class="card-text">Supports the building; types include shallow (strip, raft) and deep (pile) foundations.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Walls</h5>
+                    <p class="card-text">Load-bearing walls or partitions separate rooms and support floors and roofs.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Roof</h5>
+                    <p class="card-text">Protects from weather; can be flat, sloped, or gabled.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Floors</h5>
+                    <p class="card-text">Multi-story buildings have reinforced concrete or wooden floors.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design Considerations -->
+    <h2 class="mt-5 mb-4">3. Design Considerations</h2>
+    <ul class="list-group mb-5">
+        <li class="list-group-item">Functionality: Efficient room layout and accessibility.</li>
+        <li class="list-group-item">Safety: Fire safety, earthquake-resistant design, secure doors/windows.</li>
+        <li class="list-group-item">Comfort: Ventilation, lighting, noise reduction.</li>
+        <li class="list-group-item">Sustainability: Energy-efficient lighting, solar panels, water conservation.</li>
+        <li class="list-group-item">Aesthetics: Modern, traditional, or mixed architectural style.</li>
+        <li class="list-group-item">Local Building Codes: Compliance with municipal regulations and zoning laws.</li>
+    </ul>
+
+    <!-- Construction Process -->
+    <h2 class="mt-5 mb-4">4. Construction Process</h2>
+    <ol class="list-group list-group-numbered mb-5">
+        <li class="list-group-item">Planning & Design: Architectural and structural drawings.</li>
+        <li class="list-group-item">Site Preparation: Clearing land, leveling, and marking foundations.</li>
+        <li class="list-group-item">Foundation Construction: Concrete, stone, or pile foundations.</li>
+        <li class="list-group-item">Structural Work: Building walls, floors, and roof frameworks.</li>
+        <li class="list-group-item">Utilities Installation: Electrical, plumbing, HVAC systems.</li>
+        <li class="list-group-item">Finishing: Plastering, painting, flooring, windows, doors.</li>
+        <li class="list-group-item">Interior & Exterior Design: Furniture layout, landscaping, and exterior cladding.</li>
+    </ol>
+
+    <!-- Materials -->
+    <h2 class="mt-5 mb-4">5. Common Materials Used</h2>
+    <div class="row g-4 mb-5">
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow text-center p-3">
+                <h5>Concrete</h5>
+                <p>Used for foundations, columns, and floors.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow text-center p-3">
+                <h5>Brick/Block</h5>
+                <p>Walls and partitions.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow text-center p-3">
+                <h5>Steel</h5>
+                <p>Reinforcement for structural strength.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card h-100 shadow text-center p-3">
+                <h5>Wood & Glass</h5>
+                <p>Flooring, doors, furniture, and windows.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Trends -->
+    <h2 class="mt-5 mb-4">6. Modern Trends</h2>
+    <ul class="list-group mb-5">
+        <li class="list-group-item">Smart homes with automated systems.</li>
+        <li class="list-group-item">Sustainable and eco-friendly construction.</li>
+        <li class="list-group-item">Modular and prefabricated houses.</li>
+        <li class="list-group-item">Mixed-use buildings combining residential and commercial spaces.</li>
+        <li class="list-group-item">Green roofs and vertical gardens.</li>
+    </ul>
+
+    <!-- Importance -->
+    <h2 class="mt-5 mb-4">7. Importance of Residential Buildings</h2>
+    <p>Residential buildings provide safe shelter, privacy, support social and family life, contribute to urban planning, and enhance quality of life with modern amenities.</p>
+</div>
+{% endblock %}

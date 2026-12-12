@@ -1,0 +1,37 @@
+{% extends 'homeownerbase.html'%}
+{% load static %}
+
+{% block homeowner %}
+
+<h3>Report an Issue</h3>
+<div class="row">
+    <div class="col-12 col-sm-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <p>You're reporting <strong>{{reported_user.name}}</strong> (contractor) for project
+                    <strong>{{project.projectname}}</strong>.</p>
+                <p class="text-muted">Our admin team will review your report and take appropriate action.</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Reason</label>
+                        <select name="reason" class="form-select" required>
+                            {% for value, label in reason_choices %}
+                            <option value="{{value}}">{{label}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Describe what happened</label>
+                        <textarea name="description" class="form-control" rows="5" required placeholder="Please provide as much detail as possible..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Submit Report</button>
+                    <a href="{% url 'runningprojects' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock%}

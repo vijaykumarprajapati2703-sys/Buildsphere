@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+About us
+{% endblock %}
+
+
+{% block main %}
+
+
+<style>
+  .card:hover
+  {
+    transform: translateY(-30px);
+    transition:0.5s ease ;
+    flex: 0cqb;
+  }
+</style>
+<div class="container-fluied">
+  <div class="row bg-warning text-center">
+
+    <h1 class="hero-title" data-aos="fade-up"><b>About BuildSphere</b>
+    </h1>
+    <p data-aos="fade-up" data-duration="4000"><b>Revolutionizing the construction industry with innovative smart building <br>solutions and sustainable
+        practices.</b>
+
+    </p>
+
+  </div>
+  <div class="row mt-5">
+    <h4 class="text-warning text-center" style="margin-top: 100px;" data-aos="flip-up">WHO WE ARE
+    </h4>
+    <h1 class="text-center" data-aos="fade-up"><b>Our Mission </b>
+      <br> <br>
+      <p class="text-center" style="font-size: 20px;">At BuildSphere, we're committed to transforming the future of
+        construction through cutting-edge <br> technology, sustainable practices, and unparalleled expertise. We believe
+        in creating buildings that <br>
+        are not just structures, but intelligent ecosystems that enhance lives.
+
+      </p>
+    </h1>
+  </div>
+  <div class="row mt-5">
+    <div class="col-12 col-sm-10 mx-auto">
+      <div class="row">
+        <div class="col-12 col-sm-3">
+          <div class="card stat-card" data-aos="fade-right">
+            <h1 class="text-center text-warning stat-number">{{ completed_projects }}+
+            </h1>
+            <p class="text-center"><b>Projects Completed</b></p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card stat-card" data-aos="flip-right">
+            <h1 class="text-center text-warning stat-number">{{ years_experience }}+
+            </h1>
+            <p class="text-center"><b>Year experience</b></p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card stat-card" data-aos="flip-left">
+            <h1 class="text-center text-warning stat-number">{{ client_satisfaction }}%
+            </h1>
+            <p class="text-center"><b>Client Satisfaction</b></p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card stat-card" data-aos="fade-left">
+            <h1 class="text-center text-warning stat-number">42
+            </h1>
+            <p class="text-center"><b>Industry Award</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row p-0" style="background-color: #FFF3E9;">
+    <div class="col-12 col-sm-10 mx-auto sun">
+      <div class="row">
+        <div class="col-12 col-sm-6">
+
+          <h4 style="color: #ff6900;  margin-top: 50px;" data-aos="fade-right">OUR JOURNEY
+          </h4>
+          <h1 data-aos="fade-left">Our Story
+          </h1>
+          <hr style="width: 100px;  color:red; border: 3px solid;">
+          <p class="mt-5" data-aos="flip-up">Founded in 2010, BuildSphere began with a simple vision: to integrate smart technology into
+            every aspect of construction and building management. What started as a small team of innovators has grown
+            into an industry-leading company. <br> <br>
+
+            Over the years, we've pioneered numerous building technologies that have revolutionized how structures are
+            designed, built, and maintained. Our commitment to sustainability and innovation has earned us recognition
+            as one of the most forward-thinking companies in the construction sector.
+
+          </p>
+        </div>
+        <div class="col-12 col-sm-6">
+          <div class="caed my-5" >
+            <img src="{% static 'img/smartBuildHubOffice.jpg' %}" data-aos="zoom-in" alt="" style="height: 400px; margin-top: 50px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row" style="margin-bottom: 50px;">
+    <h5 style="color: #ff6900; " class="mt-5 text-center" data-aos="fade-up">WHAT DRIVES US</h5>
+    <h1 class="text-center" data-aos="fade-up"><b>Our Core Values
+      </b></h1>
+    <hr style="width: 100px;  color:red; border: 3px solid; margin:0px auto;" data-aos="fade-right">
+  </div>
+  <div class="row my-5">
+    <div class="col-12 col-sm-10 mx-auto">
+      <div class="row">
+        <div class="col-12 col-sm-3">
+          <div class="card shadow border-1" style="border-bottom: 5px solid #ff6900 ;" data-aos="fade-right">
+            <h1 class="ms-3">🌱</h1>
+            <h3 class="ms-3 " >Sustainability</h3>
+            <p class="ms-3">We prioritize eco-friendly materials and energy-efficient designs in every project we
+              undertake.
+
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card shadow border-1" style="border-bottom: 5px solid #ff6900 ;" data-aos="flip-right">
+            <h1 class="ms-3">💡</h1>
+            <h3 class="ms-3">Innovation
+            </h3>
+            <p class="ms-3">We constantly push boundaries with cutting-edge technology and forward-thinking solutions.
+
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card shadow border-1" style="border-bottom: 5px solid #ff6900 ;" data-aos="flip-left">
+            <h1 class="ms--2">🤝</h1>
+            <h3 class="ms-3">Collaboration</h3>
+            <p class="ms-3">We foster strong relationships with clients, partners, and communities to create lasting
+              impact.
+
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-3">
+          <div class="card shadow border-1" style="border-bottom: 5px solid #ff6900 ;" data-aos="fade-left">
+            <h1 class="text-bold text-warning ms-3">✓</h1>
+            <h4 class="ms-3">Excellence
+            </h4>
+            <p class="ms-2">We maintain the highest standards in every aspect of our work and never compromise on
+              quality.
+
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+{% endblock %}

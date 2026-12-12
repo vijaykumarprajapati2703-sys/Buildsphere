@@ -1,0 +1,139 @@
+/* =========================================================
+   Light / Dark theme system for Smart Build Hub
+   Toggle sets data-theme="light" | "dark" on <html>.
+   Default (no attribute, or data-theme="light") = existing look.
+   ========================================================= */
+
+:root,
+html[data-theme="light"] {
+  --sbh-bg: #ffffff;
+  --sbh-bg-alt: #f8f9fa;
+  --sbh-text: #212529;
+  --sbh-text-muted: #495057;
+  --sbh-card-bg: #ffffff;
+  --sbh-card-border: #e2e2e2;
+  --sbh-input-bg: #ffffff;
+  --sbh-input-text: #212529;
+  --sbh-input-border: #ced4da;
+}
+
+html[data-theme="dark"] {
+  --sbh-bg: #121212;
+  --sbh-bg-alt: #1a1f2b;
+  --sbh-text: #e9ecef;
+  --sbh-text-muted: #b7bec7;
+  --sbh-card-bg: #1a1f2b;
+  --sbh-card-border: #2c3444;
+  --sbh-input-bg: #232a38;
+  --sbh-input-text: #e9ecef;
+  --sbh-input-border: #3a4356;
+}
+
+html,
+body {
+  background-color: var(--sbh-bg);
+  color: var(--sbh-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* --- Theme toggle button --- */
+.theme-toggle-btn {
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(1.06);
+}
+.theme-toggle-btn i {
+  font-size: 1.1rem;
+}
+/* Show the sun icon only in dark mode (click to go light), moon only in light mode */
+html[data-theme="dark"] .theme-toggle-btn .fa-moon { display: none; }
+html:not([data-theme="dark"]) .theme-toggle-btn .fa-sun { display: none; }
+
+/* --- Generic dark-mode overrides for common Bootstrap building blocks --- */
+html[data-theme="dark"] .card {
+  background-color: var(--sbh-card-bg) !important;
+  color: var(--sbh-text) !important;
+  border-color: var(--sbh-card-border) !important;
+}
+html[data-theme="dark"] .card.login-card,
+html[data-theme="dark"] .card.register-card,
+html[data-theme="dark"] .card.otp-card {
+  /* these already use their own semi-transparent glass styling that
+     works fine over a dark page background - leave them as-is */
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select {
+  background-color: var(--sbh-input-bg) !important;
+  color: var(--sbh-input-text) !important;
+  border-color: var(--sbh-input-border) !important;
+}
+html[data-theme="dark"] .form-control::placeholder {
+  color: var(--sbh-text-muted) !important;
+}
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-select:focus {
+  background-color: var(--sbh-input-bg) !important;
+  color: var(--sbh-input-text) !important;
+}
+html[data-theme="dark"] label,
+html[data-theme="dark"] .form-label,
+html[data-theme="dark"] .form-check-label {
+  color: var(--sbh-text) !important;
+}
+html[data-theme="dark"] .table {
+  color: var(--sbh-text) !important;
+}
+html[data-theme="dark"] .bg-light {
+  background-color: var(--sbh-bg-alt) !important;
+  color: var(--sbh-text) !important;
+}
+html[data-theme="dark"] .text-dark {
+  color: var(--sbh-text) !important;
+}
+html[data-theme="dark"] .text-muted {
+  color: var(--sbh-text-muted) !important;
+}
+html[data-theme="dark"] hr {
+  border-color: var(--sbh-card-border) !important;
+  opacity: 0.5;
+}
+
+/* --- Page sections that use hardcoded light inline backgrounds --- */
+html[data-theme="dark"] [style*="background-color: #FFF3E9"],
+html[data-theme="dark"] [style*="background-color:#FFF3E9"],
+html[data-theme="dark"] [style*="background-color: #fff3e9"],
+html[data-theme="dark"] [style*="background-color:#fff3e9"],
+html[data-theme="dark"] [style*="background-color: #FFE3CE"],
+html[data-theme="dark"] [style*="background-color: #ffe3ce"] {
+  background-color: var(--sbh-card-bg) !important;
+  color: var(--sbh-text) !important;
+}
+/* Plain text inside these sections has no explicit color of its own, so it
+   simply inherits the (now light) text colour from <body> once the
+   background switches to dark - only the container background needs
+   overriding above. Elements with an explicit accent colour (e.g. the
+   "chocolate" highlighted words) are left untouched since that accent
+   reads fine on a dark background too. */
+html[data-theme="dark"] .man {
+  background-color: var(--sbh-bg-alt) !important;
+  color: var(--sbh-text) !important;
+}
+html[data-theme="dark"] .sun {
+  background-color: var(--sbh-card-bg) !important;
+  color: var(--sbh-text) !important;
+}
+
+/* Footer / navbar already use dark colours in both themes - no changes needed. */

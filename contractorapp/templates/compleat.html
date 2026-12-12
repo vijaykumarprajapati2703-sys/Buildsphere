@@ -1,0 +1,32 @@
+{% extends 'contractorbase.html' %}
+{% load static %}
+{% block contractor %}
+<h3>Compleated project</h3>
+{% if projects %}
+<div class="table-responsive">
+<table class="table">
+    <tr>
+       <th>S.No</th>
+        <th>Project Name</th>
+        <th>Homeowner Name</th>
+        <th>Status</th>
+
+    </tr>
+    {% for c in projects %}
+    <tr>
+       <td>{{forloop.counter}}</td>
+       <td>{{c.projectname}}</td>
+       <td>{{c.homeowner.name}}</td>
+        <td><span class="btn btn-success">{{c.status}}</span></td>
+
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="text-center mt-4">You have no completed projects yet.</p>
+{% endif %}
+
+
+
+{% endblock %}

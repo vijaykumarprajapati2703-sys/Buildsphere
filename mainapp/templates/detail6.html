@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Construction Management
+{% endblock %}
+
+{% block main %}
+<style>
+/* General Container */
+.container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Headings */
+h1, h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #f8f9fa;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Icon Images */
+.card img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card img:hover {
+    transform: scale(1.2);
+}
+
+/* Card Body Text */
+.card-body h5 {
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #0D6EFD;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Lists */
+.list-group-item {
+    border: none;
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.list-group-item:hover {
+    background: #e7f1ff;
+    transform: translateX(5px);
+}
+</style>
+
+<div class="container my-5">
+    <h1>Construction Management</h1>
+
+    <!-- Objectives -->
+    <h2>1. Objectives</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Complete projects on time and within budget</li>
+        <li class="list-group-item">Maintain quality standards</li>
+        <li class="list-group-item">Enhance safety for workers and site personnel</li>
+        <li class="list-group-item">Optimize resource utilization</li>
+        <li class="list-group-item">Minimize waste and environmental impact</li>
+        <li class="list-group-item">Coordinate communication between stakeholders</li>
+        <li class="list-group-item">Implement risk management and problem-solving</li>
+    </ul>
+
+    <!-- Functions -->
+    <h2>2. Functions</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z35.png' %}" alt="Planning" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Planning</h5>
+                    <p>Scheduling, resource allocation, budgeting, and sequencing activities.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z36.jpeg' %}" alt="Coordination" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Coordination</h5>
+                    <p>Ensuring smooth interaction between architects, engineers, contractors, and clients.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z37.jpeg' %}" alt="Cost Management" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Cost Management</h5>
+                    <p>Estimating, budgeting, controlling costs, and minimizing financial risks.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z38.png' %}" alt="Quality Management" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Quality Management</h5>
+                    <p>Monitoring construction work to ensure it meets design and regulatory standards.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z39.jpeg' %}" alt="Time Management" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Time Management</h5>
+                    <p>Scheduling, tracking project progress, and ensuring deadlines are met.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z40.jpeg' %}" alt="Safety Management" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Safety Management</h5>
+                    <p>Ensuring compliance with occupational health and safety standards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process -->
+    <h2>3. Construction Management Process</h2>
+    <ol class="list-group list-group-numbered mb-4">
+        <li class="list-group-item">Project Initiation: Define goals, scope, and feasibility</li>
+        <li class="list-group-item">Design Management: Collaborate with architects and engineers</li>
+        <li class="list-group-item">Procurement Management: Purchase materials, equipment, and services</li>
+        <li class="list-group-item">Construction Execution: Supervise site activities ensuring quality and safety</li>
+        <li class="list-group-item">Monitoring & Control: Track progress, control costs, and resolve issues</li>
+        <li class="list-group-item">Project Closure: Final inspection, handover, and documentation</li>
+    </ol>
+
+    <!-- Roles -->
+    <h2>4. Key Roles</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z41.jpeg' %}" alt="Project Manager" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Project Manager</h5>
+                    <p>Oversees the entire project, ensuring objectives are met.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z42.jpeg' %}" alt="Construction Manager" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Construction Manager</h5>
+                    <p>Supervises site operations and coordinates contractors.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z44.jpeg' %}" alt="Site Engineer" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Site Engineer</h5>
+                    <p>Handles technical aspects and ensures structural integrity.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z45.jpeg' %}" alt="Quality Control" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Quality Control Engineer</h5>
+                    <p>Monitors material and construction quality.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z46.jpeg' %}" alt="Safety Officer" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Safety Officer</h5>
+                    <p>Ensures adherence to safety protocols and regulations.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z47.jpeg' %}" alt="Procurement Officer" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Procurement Officer</h5>
+                    <p>Manages acquisition of materials and equipment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Trends -->
+    <h2>5. Modern Trends</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Building Information Modeling (BIM) for 3D digital planning</li>
+        <li class="list-group-item">Green Construction with sustainable materials</li>
+        <li class="list-group-item">Smart Construction Technology: Drones, IoT, AI monitoring</li>
+        <li class="list-group-item">Modular Construction for faster project delivery</li>
+        <li class="list-group-item">Lean Construction to minimize waste and maximize value</li>
+    </ul>
+
+    <!-- Importance -->
+    <h2>6. Importance</h2>
+    <p>Construction Management ensures projects are completed on time, within budget, and to quality standards, improves safety, enhances resource efficiency, facilitates better communication, supports sustainability, and minimizes risks and disputes.</p>
+</div>
+{% endblock %}

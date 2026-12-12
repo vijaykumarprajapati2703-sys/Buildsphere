@@ -1,0 +1,50 @@
+{% extends 'contractorbase.html' %}
+{% load static %}
+
+{% block contractor %}
+
+
+<h4> edit profile</h4>
+
+
+<form  method="POST" class="row gp-4" enctype="multipart/form-data">
+
+{% csrf_token %}
+<div class="col-12 col-sm-6">
+<label for="n" class="form-label"> Name</label>
+<input type="text" name="name" id="n" value="{{contractor.name}}" class="form-control">
+
+<label for="cn" class="form-label"> Contact No</label>
+
+<input type="number" name="contactno" id="cn" value="{{contractor.contactno}}" class="form-control">
+
+</div>
+<div class="col-12 col-sm-6">
+<label for="em" class="form-label">Email</label>
+<input type="email" name="email" id="em" class="form-control" value="{{contractor.email}}" disabled>
+
+<label for="pro" class="form-label">Choose  aprofile picture</label>
+<input type="file" name="profile" id="pro" class="form-control">
+</div>
+
+<div class="col-12 col-sm-12">
+
+
+    <label for="bio" class="form-label"> Bio</label>
+    <textarea name="bio" id="bio"  class="form-control">{{contractor.bio}}</textarea>
+</div>
+
+<div class="col-12 col-sm-12">
+     <label for="address" class="form-label">Address</label>
+    <textarea name="address" id="address" class="form-control">{{contractor.address}}</textarea>
+</div>
+<div class="col-12 col-sm-12">
+    <button class="btn btn-success ms-5 mt-5" type="submit"> Update</button>
+</div>
+</form>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+
+        {% endblock %}

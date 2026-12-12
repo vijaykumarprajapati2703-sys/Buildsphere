@@ -1,0 +1,80 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+
+<div class="row">
+    <div class="col-12 col-sm-12">
+        <h4>User Reports {% if pending_count %}<span class="badge bg-danger">{{pending_count}} pending</span>{% endif %}</h4>
+
+        <div class="mb-3">
+            <a href="{% url 'viewreports' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-primary{% endif %}">All</a>
+            <a href="{% url 'viewreports' %}?status=pending" class="btn btn-sm {% if status_filter == 'pending' %}btn-primary{% else %}btn-outline-primary{% endif %}">Pending</a>
+            <a href="{% url 'viewreports' %}?status=reviewed" class="btn btn-sm {% if status_filter == 'reviewed' %}btn-primary{% else %}btn-outline-primary{% endif %}">Reviewed</a>
+            <a href="{% url 'viewreports' %}?status=action_taken" class="btn btn-sm {% if status_filter == 'action_taken' %}btn-primary{% else %}btn-outline-primary{% endif %}">Action Taken</a>
+            <a href="{% url 'viewreports' %}?status=dismissed" class="btn btn-sm {% if status_filter == 'dismissed' %}btn-primary{% else %}btn-outline-primary{% endif %}">Dismissed</a>
+        </div>
+
+        <div class="table-responsive">
+        <table class="table mt-2">
+            <tr>
+                <th>S.No</th>
+                <th>Reported By</th>
+                <th>Reported User</th>
+                <th>Project</th>
+                <th>Reason</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Filed On</th>
+                <th>Action</th>
+            </tr>
+            {% for r in reports %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{r.reporter.name}} <span class="text-muted">({{r.reporter.login.usertype}})</span></td>
+                <td>{{r.reported_user.name}} <span class="text-muted">({{r.reported_user.login.usertype}})</span></td>
+                <td>{{r.project.projectname|default:"-"}}</td>
+                <td>{{r.get_reason_display}}</td>
+                <td style="max-width:250px;">{{r.description}}</td>
+                <td>
+                    <span class="badge
+                        {% if r.status == 'pending' %}bg-warning
+                        {% elif r.status == 'reviewed' %}bg-info
+                        {% elif r.status == 'action_taken' %}bg-danger
+                        {% else %}bg-secondary{% endif %}">
+                        {{r.get_status_display}}
+                    </span>
+                    {% if r.admin_notes %}<div class="small text-muted mt-1">{{r.admin_notes}}</div>{% endif %}
+                </td>
+                <td>{{r.created_at}}</td>
+                <td>
+                    <form method="post" action="{% url 'resolvereport' id=r.id %}">
+                        {% csrf_token %}
+                        <select name="status" class="form-select form-select-sm mb-1">
+                            <option value="pending" {% if r.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="reviewed" {% if r.status == 'reviewed' %}selected{% endif %}>Reviewed</option>
+                            <option value="action_taken" {% if r.status == 'action_taken' %}selected{% endif %}>Action Taken</option>
+                            <option value="dismissed" {% if r.status == 'dismissed' %}selected{% endif %}>Dismissed</option>
+                        </select>
+                        <textarea name="admin_notes" class="form-control form-control-sm mb-1" rows="2" placeholder="Admin note (optional)">{{r.admin_notes}}</textarea>
+                        <div class="form-check mb-1">
+                            <input class="form-check-input" type="checkbox" name="block_user" value="yes" id="block{{r.id}}"
+                                {% if r.reported_user.login.is_blocked %}checked disabled{% endif %}>
+                            <label class="form-check-label small" for="block{{r.id}}">
+                                {% if r.reported_user.login.is_blocked %}Already blocked{% else %}Block {{r.reported_user.name}}{% endif %}
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-primary w-100">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" class="text-center">No reports have been filed yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

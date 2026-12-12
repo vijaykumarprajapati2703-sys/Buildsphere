@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{%static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+
+</head>
+
+<body>
+<div class="container-fluid position-relative overflow-hidden">
+    <!-- Particle background -->
+    <canvas id="particles"></canvas>
+
+    <div class="row min-vh-100 d-flex align-items-center justify-content-center animated-bg position-relative">
+        <div class="col-12 col-sm-4">
+            <div class="card glass-card shadow-lg border-0 rounded-4 p-4 animate__animated animate__zoomIn glow-pulse">
+                <div class="text-center mb-3">
+                    <img src="{% static 'img/BuildSphere_badge_full.png'%}" alt="logo" 
+                         class="mb-3 rounded-circle shadow-lg animate__animated animate__pulse animate__infinite"
+                         style="height: 100px; width: 100px; object-fit: cover;">
+                    <h3 class="fw-bold text-white">Welcome Admin</h3>
+                    <p class="text-light">Please login to continue</p>
+                </div>
+
+                {% if messages %}
+                    {% for m in messages %}
+                    <div class="alert alert-{{ m.tags }} alert-dismissible fade show animate__animated animate__fadeInUp" role="alert">
+                        {{ m }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" class="mt-3">
+                    {% csrf_token %}
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control rounded-3 shadow-sm bg-transparent text-white pulse-input" 
+                               id="floatingInput" placeholder="name@example.com" required>
+                        <label for="floatingInput" class="text-white">Email address</label>
+                    </div>
+                    <div class="form-floating mb-3 position-relative">
+    <input type="password" name="password" class="form-control rounded-3 shadow-sm bg-transparent text-white pulse-input pe-5" 
+           id="floatingPassword" placeholder="Password" required>
+    <label for="floatingPassword" class="text-white">Password</label>
+    
+    <!-- Eye Toggle Button -->
+    <span id="togglePassword" onclick="togglePasswordVisibility()" 
+          style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; z-index: 10; color: white;">
+        <i class="fa-regular fa-eye" id="eyeIcon"></i>
+    </span>
+</div>
+
+ <button type="submit" 
+                            class="btn btn-danger w-100 py-2 fw-bold shadow-lg rounded-3 border-0 login-btn">
+                        Login
+                    </button>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe" name="remember" required>
+                            <label class="form-check-label text-light" for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="{% url 'forgot_password' %}" class="text-decoration-none small text-warning">Forgot password?</a>
+                    </div>
+
+                    <p class="mt-4 text-center text-light">&copy; Smart Build Hub 
+                        <a href="{% url 'index' %}" class="text-decoration-none text-warning fw-semibold">Back to Home</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+    /* 🔥 Animated Gradient Background */
+    .animated-bg {
+        background: linear-gradient(270deg, #8e0505, #ff6b6b, #ff4040, #b30000);
+        background-size: 800% 800%;
+        animation: gradientMove 15s ease infinite;
+        position: relative;
+        z-index: 1;
+    }
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* 🌟 Glass Transparent Card */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.4s ease-in-out;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* 🌈 Neon Glow Pulse Animation for Card */
+    .glow-pulse {
+        animation: neonPulse 4s ease-in-out infinite;
+    }
+    @keyframes neonPulse {
+        0% { box-shadow: 0 0 20px rgba(255, 50, 50, 0.5), 0 0 40px rgba(255, 0, 0, 0.2); }
+        50% { box-shadow: 0 0 40px rgba(255, 100, 100, 0.9), 0 0 80px rgba(255, 0, 0, 0.5); }
+        100% { box-shadow: 0 0 20px rgba(255, 50, 50, 0.5), 0 0 40px rgba(255, 0, 0, 0.2); }
+    }
+
+    /* 🔘 Button Neon Pulse Glow */
+    .login-btn {
+        position: relative;
+        transition: all 0.3s ease-in-out;
+        overflow: hidden;
+        animation: buttonPulse 3s ease-in-out infinite;
+    }
+    @keyframes buttonPulse {
+        0% { box-shadow: 0 0 10px rgba(255, 50, 50, 0.5), 0 0 20px rgba(255, 0, 0, 0.2); }
+        50% { box-shadow: 0 0 25px rgba(255, 80, 80, 0.9), 0 0 50px rgba(255, 0, 0, 0.5); }
+        100% { box-shadow: 0 0 10px rgba(255, 50, 50, 0.5), 0 0 20px rgba(255, 0, 0, 0.2); }
+    }
+    .login-btn:hover {
+        background: #ff4040;
+        transform: translateY(-2px);
+    }
+
+    /* ✨ Fully Transparent Inputs with Subtle Border and Neon Pulse */
+    .pulse-input {
+        background: rgba(255, 255, 255, 0) !important; /* fully transparent */
+        border: 1px solid rgba(255, 255, 255, 0.3); /* subtle light border */
+        color: #fff;
+        animation: inputPulse 4s ease-in-out infinite;
+    }
+    .pulse-input:focus {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 15px rgba(255, 100, 100, 0.7);
+        outline: none;
+    }
+    .pulse-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    @keyframes inputPulse {
+        0% { box-shadow: 0 0 5px rgba(255, 50, 50, 0.2); }
+        50% { box-shadow: 0 0 12px rgba(255, 100, 100, 0.4); }
+        100% { box-shadow: 0 0 5px rgba(255, 50, 50, 0.2); }
+    }
+
+    /* Canvas for particles */
+    #particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+</style>
+<script>
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById("floatingPassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.classList.remove("fa-eye");
+        eyeIcon.classList.add("fa-eye-slash");
+    } else {
+        passwordInput.type = "password";
+        eyeIcon.classList.remove("fa-eye-slash");
+        eyeIcon.classList.add("fa-eye");
+    }
+}
+                  
+
+<!-- Particles JS -->
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const particlesArray = [];
+    const particleCount = 50;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.color = 'rgba(255, 255, 255, 0.2)';
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if(this.x > width || this.x < 0) this.speedX *= -1;
+            if(this.y > height || this.y < 0) this.speedY *= -1;
+        }
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    for(let i = 0; i < particleCount; i++) {
+        particlesArray.push(new Particle());
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particlesArray.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+
+
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+</body>
+
+</html>

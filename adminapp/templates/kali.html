@@ -1,0 +1,69 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+<div class="row">
+  <div class="col-12 col-sm-12">
+    <h4>Blocked Users List</h4>
+    <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>S.No</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Contact</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in blocked_users %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ user.name }}</td>
+          <td>
+            <span class="badge bg-warning">{{ user.login.usertype }}</span>
+          </td>
+          <td>{{ user.contactno }}</td>
+          <td>
+            {% if user.login.usertype == 'contractor' %}
+              <form method="post" action="{% url 'unblock_contractor' user.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm"
+                        onclick="return confirm('Unblock {{ user.name }}?')">
+                  Unblock
+                </button>
+              </form>
+              <form method="post" action="{% url 'delete_contractor' user.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Permanently delete {{ user.name }}? This will also remove their projects, applications, reports and chat history. This cannot be undone.')">
+                  Delete
+                </button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'unblock_homeowner' user.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm"
+                        onclick="return confirm('Unblock {{ user.name }}?')">
+                  Unblock
+                </button>
+              </form>
+              <form method="post" action="{% url 'delete_homeowner' user.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Permanently delete {{ user.name }}? This will also remove their projects, reports and chat history. This cannot be undone.')">
+                  Delete
+                </button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center">No blocked users.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

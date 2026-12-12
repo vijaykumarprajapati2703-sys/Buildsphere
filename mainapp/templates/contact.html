@@ -1,0 +1,78 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block title %}
+contact us
+{% endblock %}
+
+
+{% block main %}
+
+
+<div class="row  av">
+  <div class="col-12 col-sm-11 mx-auto px-3 my-3">
+    <h1 class="text-center text-warning" style="font-size: clamp(2rem, 8vw, 100px);" data-aos="fade-up">Contact us</h1>
+    <div class="row ">
+      <div class="col-12 col-sm-6">
+        <h4 class="text-warning" style="margin-top: 100px;" data-aos="fade-right">---GET IN TOUCH
+        </h4>
+        <h1 class="text-light text-start mt-5" data-aos="flip-left">Ready to Start Your Project?
+        </h1> <br>
+        <h4 class="text-light" data-aos="fade-right"><i class="fa-solid fa-location-dot text-warning fa-x "></i> Oue Location</h4>
+        <p class="text-light ms-4" data-aos="flip-right">Govennment Polytechnic Mirzapur</p>
+        <h4 class="text-light"><i class="fa-solid fa-phone text-warning" data-aos="fade-left"></i> Call us</h4>
+        <p class="text-light ms-4" data-aos="flip-right">8604865163</p>
+        <h4 class="text-light" data-aos="fade-left"><i class="fa-solid fa-envelope  text-warning"></i>Email Us</h4>
+        <p class="text-light ms-4" data-aos="flip-right">smartbuildhub5163@gmail.com
+
+
+
+        </p>
+      </div>
+        <div class="col-12 col-sm-6 text-light" style="border: 3px solid hwb(359 22% 2%); border-radius: 20px; height: 610px; "  data-aos="zoom-in">
+
+          {% if messages %}
+          {% for m in messages %}
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{m}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+          {% endif %}
+          <form method="post" >
+            {% csrf_token %}
+            <label for="n">Name:</label>
+            <input type="text" name="name" id="n" class="form-control mt-3" required style=" background-color: #0D6EFD1a; border: 2px solid white; color: white;"> <br>
+            <label for="cn">Contact No. :</label>
+            <input type="number" name="contactno" id="cn" class="form-control mt-3" required style="background-color: #0D6EFD1a; border: 2px solid white; color: white;"  maxlength="13"> <br>
+            <label for="em">Email:</label>
+            <input type="email" name="email" id="em" class="form-control mt-3" required style="background-color: #0D6EFD1a; border: 2px solid white; color: white;"> <br>
+
+            <label for="sub">Subject:</label>
+            <input type="text" name="subject" id="sub" class="form-control mt-3" required style="background-color: #0D6EFD1a; border: 2px solid white; color: white;"> <br>
+
+
+            <label for="msg">Messages :</label>
+            <textarea type="text" name="messages" id="msg" class="form-control mt-3" style="background-color: #0D6EFD1a; border: 2px solid white; color: white;"></textarea><br>
+            <button class="btn btn-outline-warning  form-control mt-3" type="submit"><b>submit</b></button>
+
+          </form>
+        </div>
+  </div>
+</div>
+</div>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+{% endblock %}

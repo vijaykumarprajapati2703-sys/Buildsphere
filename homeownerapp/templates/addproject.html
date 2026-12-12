@@ -1,0 +1,23 @@
+{% extends 'homeownerbase.html'%}
+{% load  static %}
+
+{% block homeowner %}
+<div class="row">
+    <div class="col-12 col-sm-10 mx-auto">
+        <h3>Add new Project</h3>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{form.as_p}}
+            <div class="mb-3">
+                <label for="gallery_images" class="form-label">Project Gallery (upload plot/inspiration photos, you can select multiple)</label>
+                <input type="file" name="gallery_images" id="gallery_images" class="form-control" accept="image/*" multiple>
+            </div>
+            <button type="submit" class="btn btn-outline-success"> Add Project</button>
+
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock%}

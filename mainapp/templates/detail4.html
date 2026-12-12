@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Renovation & Remodeling
+{% endblock %}
+
+{% block main %}
+<style>
+/* General Container */
+.container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Headings */
+h1, h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #f8f9fa;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Icon Images */
+.card img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card img:hover {
+    transform: scale(1.2);
+}
+
+/* Card Body Text */
+.card-body h5 {
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #0D6EFD;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Lists */
+.list-group-item {
+    border: none;
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.list-group-item:hover {
+    background: #e7f1ff;
+    transform: translateX(5px);
+}
+</style>
+
+<div class="container my-5">
+    <h1>Renovation & Remodeling</h1>
+
+    <!-- Objectives -->
+    <h2>1. Objectives</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Improve living or working conditions</li>
+        <li class="list-group-item">Enhance aesthetic appeal and style</li>
+        <li class="list-group-item">Increase property value</li>
+        <li class="list-group-item">Optimize space utilization</li>
+        <li class="list-group-item">Ensure compliance with safety and building standards</li>
+        <li class="list-group-item">Incorporate modern technology or energy-efficient solutions</li>
+    </ul>
+
+    <!-- Types -->
+    <h2>2. Types of Renovation & Remodeling</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z17.jpeg' %}" alt="Residential Renovation" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Residential Renovation</h5>
+                    <p>Kitchens, bathrooms, living spaces, roofing, and exterior updates for comfort and aesthetics.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z18.jpeg' %}" alt="Commercial Renovation" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Commercial Renovation</h5>
+                    <p>Office spaces, retail stores, restaurants, and hotels redesigned for productivity and appeal.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z19.jpeg' %}" alt="Structural Remodeling" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Structural Remodeling</h5>
+                    <p>Adding or removing walls, expanding or reducing spaces, basement finishing, and attic conversions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z20.jpeg' %}" alt="Energy Efficient Renovation" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Energy-Efficient Renovation</h5>
+                    <p>Installing solar panels, energy-efficient appliances, and better insulation for sustainability.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process -->
+    <h2>3. Renovation & Remodeling Process</h2>
+    <ol class="list-group list-group-numbered mb-4">
+        <li class="list-group-item">Assessment & Planning: Evaluate condition, set budget, obtain permits</li>
+        <li class="list-group-item">Design & Layout: Sketches, 2D/3D plans, mood boards</li>
+        <li class="list-group-item">Demolition & Preparation: Remove outdated fixtures safely</li>
+        <li class="list-group-item">Construction & Installation: Structural changes, flooring, walls, electrical/plumbing</li>
+        <li class="list-group-item">Finishing Touches: Painting, decorating, lighting, styling</li>
+        <li class="list-group-item">Maintenance & Follow-up: Regular maintenance to ensure longevity</li>
+    </ol>
+
+    <!-- Materials -->
+    <h2>4. Common Materials</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z21.jpeg' %}" alt="Wood & MDF" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Wood & MDF</h5>
+                    <p>Flooring, cabinetry, furniture.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z22.jpeg' %}" alt="Tiles & Stones" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Tiles & Stones</h5>
+                    <p>Flooring, backsplashes, countertops.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z23.jpeg' %}" alt="Glass & Mirrors" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Glass & Mirrors</h5>
+                    <p>Windows, partitions, decor, and reflective surfaces.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z24.jpeg' %}" alt="Metal & Aluminum" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Metal & Aluminum</h5>
+                    <p>Fixtures, railings, handles, and structural accents.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trends -->
+    <h2>5. Modern Trends</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Open Floor Plans: Combining kitchen, dining, and living spaces</li>
+        <li class="list-group-item">Smart Homes: Automated lighting, climate control, security</li>
+        <li class="list-group-item">Sustainable Materials: Eco-friendly and energy-efficient solutions</li>
+        <li class="list-group-item">Minimalist Design: Clean lines, functional spaces, neutral colors</li>
+        <li class="list-group-item">Accent Walls & Feature Areas: Highlighting key areas with color, texture, or lighting</li>
+        <li class="list-group-item">Outdoor Integration: Patios, balconies, gardens connected to indoor spaces</li>
+    </ul>
+
+    <!-- Importance -->
+    <h2>6. Importance</h2>
+    <p>Renovation and remodeling enhance property value, improve functionality, boost comfort and aesthetics, save energy, maintain safety, and reflect personal or brand style.</p>
+</div>
+{% endblock %}

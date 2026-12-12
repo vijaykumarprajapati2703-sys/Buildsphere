@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+  body {
+    background: linear-gradient(135deg, #0F172A, #0D6EFD);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-card {
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1); /* transparent white overlay */
+    backdrop-filter: blur(12px); /* frosted glass effect */
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+  }
+  .login-left {
+    background: rgba(22, 160, 133, 0.85); /* semi-transparent green */
+    color: #fff;
+    padding: 40px 30px;
+  }
+  .login-left h1 {
+    font-weight: 700;
+  }
+  .login-right {
+    padding: 40px 30px;
+    background: transparent; 
+    color: white; 
+  }
+  .brand-logo {
+    display: block;
+    margin: 0 auto 20px;
+  }
+  .text-shadow {
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+  }
+  .form-control {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+  }
+  .form-control::placeholder {
+    color: #ddd;
+  }
+  label {
+    color: #fff;
+  }
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9 mt-5 mb-5">
+      <div class="card login-card">
+        <div class="row g-0">
+          <!-- Left Section -->
+          <div class="col-12 col-md-5 login-left d-flex flex-column justify-content-between">
+            <div>
+              <h1 class="mb-3">Build Your Future</h1>
+              <p class="mb-5">Join our platform to access exclusive construction services and project management tools.</p>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex align-items-center mb-3">
+                <div class="bg-light rounded-circle d-flex justify-content-center align-items-center" style="width:60px; height:60px;">
+                  <i class="bi bi-shield-lock-fill text-success fs-3"></i>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0">Secure Access</h6>
+                  <small>Your data is always protected</small>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <div class="bg-light rounded-circle d-flex justify-content-center align-items-center" style="width:60px; height:60px;">
+                  <a href="{% url 'adminlogin' %}" class="text-light fw-bold text-decoration-none">Admin</a>
+                </div>
+                <div class="ms-3">
+                  <h6 class="mb-0">Quick Setup</h6>
+                  <small>Get started in less than 2 minutes</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Section -->
+          <div class="col-12 col-md-7 login-right">
+            <div class="text-center">
+              <img src="{% static 'img/BuildSphere_badge_full.png' %}" alt="Logo" style="height: 150px;" class="brand-logo">
+              <h2 class="fw-bold text-shadow">Welcome Again</h2>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+              {% for m in messages %}
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                  {{m}}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            <!-- Login Form -->
+            <form method="post" class="mt-4">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label for="username" class="form-label fw-bold">Email</label>
+                <input type="text" name="username" id="username" class="form-control" placeholder="Enter your email" required>
+              </div>
+
+              <div class="mb-3">
+    <label for="password" class="form-label fw-bold">Password</label>
+    <div class="position-relative">
+        <input type="password" name="password" id="password" class="form-control pe-5" placeholder="Enter your password" required>
+        <span id="togglePassword" onclick="togglePasswordVisibility()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none;">
+            <i class="fa-regular fa-eye" id="eyeIcon"></i>
+        </span>
+    </div>
+</div>
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <input type="checkbox" id="remember" name="remember" required>
+                  <label for="remember">Remember me</label>
+                </div>
+                <a href="{% url 'forgot_password' %}" class="text-decoration-none fw-bold text-info">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow">Sign In</button>
+
+              <p class="text-center mt-3">
+                Don’t have an account?
+                <a href="{% url 'register' %}" class="text-decoration-none fw-bold text-info">Sign Up</a>
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.classList.remove("fa-eye");
+        eyeIcon.classList.add("fa-eye-slash");
+    } else {
+        passwordInput.type = "password";
+        eyeIcon.classList.remove("fa-eye-slash");
+        eyeIcon.classList.add("fa-eye");
+    }
+}
+</script>
+
+{% endblock %}

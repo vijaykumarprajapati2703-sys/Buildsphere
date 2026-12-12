@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BuildSphere &mdash; a digital platform connecting homeowners, architects, contractors and suppliers for seamless home construction management.">
+    <meta name="theme-color" content="#0F172A">
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <!-- Apply saved theme (light/dark) before anything paints, so there's
+         no flash of the wrong theme on load. -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('sbh-theme');
+                document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <title>{% block title %}BuildSphere{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'img/BuildSphere_icon_only.png' %}" type="image/png">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        
+
+    <style>
+        /* ===== Site header / navbar ===== */
+        .site-header {
+            background-color: #0F172A;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .site-header .navbar-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            min-width: 0; /* allow text to truncate/wrap instead of overflowing */
+        }
+
+        .site-header .brand-logo {
+            height: 56px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        .site-header .brand-text {
+            color: #FF6900;
+            font-weight: 800;
+            font-size: clamp(1rem, 2.2vw, 1.5rem);
+            letter-spacing: .02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .site-header .nav-link {
+            color: #e5e7eb !important;
+        }
+
+        .site-header .nav-item:hover,
+        .site-header .nav-link:hover {
+            background-color: rgb(198, 110, 4);
+            border-radius: 50px;
+        }
+
+        .site-header .home:hover {
+            background-color: rgb(234, 133, 11);
+            border-radius: 50px;
+        }
+
+        .site-header .btn-signin {
+            text-decoration: none;
+            color: #fff;
+            background-color: #FF6900;
+            white-space: nowrap;
+        }
+
+        /* white toggler icon on dark navbar */
+        .site-header .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .site-header .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Hover-lift effect for content/showcase cards only. Auth-form cards
+           (login, register, forgot/reset password, OTP) are excluded because
+           lifting the card on hover kept moving it away from the cursor,
+           making the Sign In button and links inside it hard/impossible to
+           click ("login card press" bug). */
+        .card:hover:not(.login-card):not(.register-card):not(.otp-card):not(.glass-card) {
+            transform: translateY(-30px);
+            transition: 0.5s ease;
+        }
+
+        /* ===== Responsive tweaks ===== */
+        @media (max-width: 991.98px) {
+            .site-header .navbar-collapse {
+                background-color: #0F172A;
+                padding: .75rem 0;
+            }
+
+            .site-header .navbar-nav {
+                text-align: start !important;
+            }
+
+            .site-header .header-actions {
+                margin-top: .5rem;
+                justify-content: flex-start !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .site-header .brand-logo {
+                height: 42px;
+            }
+
+            .site-header .btn-signin {
+                padding: .35rem .75rem;
+                font-size: .9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid px-0">
+
+        <!-- header start -->
+        <header class="site-header">
+            <nav class="navbar navbar-expand-lg navbar-dark py-2">
+                <div class="container-fluid px-3 px-md-4">
+
+                    <a class="navbar-brand-wrap text-decoration-none" href="{% url 'index' %}">
+                        <img src="{% static 'img/BuildSphere_icon_only.png' %}" alt="BuildSphere logo"
+                            class="brand-logo">
+                        <span class="brand-text">BUILDSPHERE</span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarNav" aria-controls="navbarNav"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+                            <li class="nav-item ">
+                                <a class="home nav-link px-3" href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="{% url 'service' %}">Service</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="{% url 'project' %}">Project</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="{% url 'about' %}">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex header-actions align-items-center ms-lg-4 mt-3 mt-lg-0">
+                            <button type="button" class="theme-toggle-btn me-3" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+                                <i class="fa-solid fa-sun"></i>
+                                <i class="fa-solid fa-moon"></i>
+                            </button>
+                            <a href="{% url 'login' %}" class="btn btn-signin">Sign in</a>
+                        </div>
+                    </div>
+
+                </div>
+            </nav>
+        </header>
+        <!-- header end -->
+
+        {% block main %}
+
+        {% endblock %}
+
+        <!-- footer start -->
+         <div class="row footer text-light p-0">
+    <footer class="text-center text-lg-start text-light">
+
+        <section>
+            <div class="container text-center text-md-start mt-5">
+                <div class="row mt-3">
+
+                    <!-- Logo + description -->
+                    <div class="col-12 col-md-3 col-lg-4 col-xl-3 mx-auto mb-4 text-light">
+                        <div class="row">
+                            <div class="col-12 col-sm-4">
+                                <img src="{% static 'img/BuildSphere_badge_full.png' %}" alt="BuildSphere logo"
+                                    style="height: 100px; max-width: 100%;">
+                            </div>
+                        </div>
+                        <p>
+                            An innovative digital platform transforming traditional home construction methods
+                            through seamless collaboration between homeowners, architects, contractors, and suppliers.
+                        </p>
+
+                        <div class="footer-social">
+                            <a href="#" class="text-light me-3"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#" class="text-light me-3"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="text-light me-3"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="text-light me-3"><i class="fa-solid fa-globe"></i></a>
+                            <a href="#" class="text-light me-3"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#" class="text-light"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick links -->
+                    <div class="col-12 col-md-2 col-lg-2 col-xl-2 mx-auto mb-4 text-light">
+                        <h6 class="text-uppercase fw-bold mb-4">Quick links</h6>
+                        <hr>
+                        <p><a href="{% url 'index' %}" class="text-reset">Home</a></p>
+                        <p><a href="{% url 'service' %}" class="text-reset">Service</a></p>
+                        <p><a href="{% url 'project' %}" class="text-reset">Projects</a></p>
+                        <p><a href="{% url 'about' %}" class="text-reset">About us</a></p>
+                        <p><a href="{% url 'contact' %}" class="text-reset">Contact us</a></p>
+                        <p><a href="#!" class="text-reset">Blog</a></p>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="col-12 col-md-3 col-lg-2 col-xl-2 mx-auto mb-4 text-light">
+                        <h6 class="text-uppercase fw-bold mb-4">Our services</h6>
+                        <hr>
+                        <p><a href="#!" class="text-reset">Project Management</a></p>
+                        <p><a href="#!" class="text-reset">Architecture Planning</a></p>
+                        <p><a href="#!" class="text-reset">Contractor Collaboration</a></p>
+                        <p><a href="#!" class="text-reset">Supply Chain Solution</a></p>
+                        <p><a href="#!" class="text-reset">Sustainability Consulting</a></p>
+                        <p><a href="#!" class="text-reset">Client Portal Access</a></p>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="col-12 col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4 text-light">
+                        <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+                        <hr>
+                        <p><i class="fas fa-home me-3"></i> Government Polytechnic, Mirzapur, Uttar Pradesh 231001, India</p>
+                        <p><i class="fas fa-envelope me-3"></i> smartbuildhub5163@gmail.com</p>
+                        <p><i class="fas fa-phone me-3"></i> +91 8604865163</p>
+                        <p><i class="fas fa-print me-3"></i> +91 8238518297</p>
+
+                        <form class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email"
+                                aria-label="Recipient's email" aria-describedby="basic-addon2" required>
+                            <button class="input-group-text fw-bold" id="basic-addon2" type="submit"
+                                style="background-color: chocolate; color: white; border: none;">
+                                &#8594;
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Map + Copyright -->
+        <div class="row">
+            <hr class="my-5">
+            <p class="text-light">
+                © 2025 BuildSphere. Designed and Developed by
+                <a class="text-reset fw-bold" href="{% url 'devolop' %}">Vijay Kumar Prajapati</a>.
+            </p>
+
+            <div class="row " style="height: 400px;" >
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.2449268765286!2d82.56080641062037!3d25.127409034431718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398fc0274831b749%3A0xdc4a69a60c2c69c5!2sGovernment%20Polytechnic!5e0!3m2!1sen!2sin!4v1758645208170!5m2!1sen!2sin"
+                    style="border:0;" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="BuildSphere location map">
+                </iframe>
+            </div>
+        </div>
+
+    </footer>
+</div>
+        <!-- footer end -->
+
+    </div>
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+
+</body>
+
+</html>

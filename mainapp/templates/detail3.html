@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Interior Design
+{% endblock %}
+
+{% block main %}
+<style>
+/* General Container */
+.container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Headings */
+h1, h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #f8f9fa;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Icon Images */
+.card img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card img:hover {
+    transform: scale(1.2);
+}
+
+/* Card Body Text */
+.card-body h5 {
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #0D6EFD;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Lists */
+.list-group-item {
+    border: none;
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.list-group-item:hover {
+    background: #e7f1ff;
+    transform: translateX(5px);
+}
+</style>
+
+<div class="container my-5">
+    <h1>Interior Design</h1>
+
+    <!-- Objectives -->
+    <h2>1. Objectives of Interior Design</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Improve functionality of space</li>
+        <li class="list-group-item">Enhance comfort and livability</li>
+        <li class="list-group-item">Reflect personal or brand identity</li>
+        <li class="list-group-item">Optimize lighting, ventilation, and space utilization</li>
+        <li class="list-group-item">Create aesthetically appealing environments</li>
+        <li class="list-group-item">Ensure safety and compliance with building codes</li>
+    </ul>
+
+    <!-- Types of Interior Design -->
+    <h2>2. Types of Interior Design</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/i5.jpeg' %}" alt="Residential Interior" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Residential Interior Design</h5>
+                    <p>Designs for homes and apartments focusing on comfort, style, and functionality.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z1.jpeg' %}" alt="Commercial Interior" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Commercial Interior Design</h5>
+                    <p>Offices, hotels, restaurants, and shops designed to enhance productivity and customer experience.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z2.jpeg' %}" alt="Institutional Interior" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Institutional Interior Design</h5>
+                    <p>Schools, hospitals, and public buildings focusing on functionality, safety, and accessibility.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z3.jpeg' %}" alt="Industrial Interior" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Industrial Interior Design</h5>
+                    <p>Factories and warehouses focused on workflow efficiency, safety, and ergonomics.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="{% static 'img/z4.jpeg' %}" alt="Sustainable Interior" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Sustainable Interior Design</h5>
+                    <p>Eco-friendly, energy-efficient, and environmentally responsible interiors.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Principles of Interior Design -->
+    <h2>3. Principles of Interior Design</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Balance: Symmetrical or asymmetrical distribution of visual weight</li>
+        <li class="list-group-item">Harmony: Cohesive style, color scheme, and materials</li>
+        <li class="list-group-item">Rhythm: Repetition and patterns to guide the eye</li>
+        <li class="list-group-item">Proportion & Scale: Appropriate sizing of furniture and decor</li>
+        <li class="list-group-item">Emphasis: Highlight focal points like artwork or feature walls</li>
+        <li class="list-group-item">Functionality: Practical layouts for daily use</li>
+        <li class="list-group-item">Contrast: Mix textures, colors, and shapes to create interest</li>
+    </ul>
+
+    <!-- Key Elements -->
+    <h2>4. Key Elements of Interior Design</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z6.jpeg' %}" alt="Space" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Space</h5>
+                    <p>Efficient use of open and closed areas for functionality and comfort.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z7.jpeg' %}" alt="Color" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Color</h5>
+                    <p>Sets mood and style; warm colors for energy, cool for calmness.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z8.jpeg' %}" alt="Lighting" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Lighting</h5>
+                    <p>Natural and artificial lighting to enhance ambiance and functionality.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z9.jpeg' %}" alt="Furniture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Furniture</h5>
+                    <p>Functional and aesthetic placement of chairs, tables, sofas, beds, etc.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z10.jpeg' %}" alt="Materials & Textures" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Materials & Textures</h5>
+                    <p>Wood, stone, fabric, metal, glass for visual and tactile appeal.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z11.jpeg' %}" alt="Decor & Accessories" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Decor & Accessories</h5>
+                    <p>Art, plants, rugs, curtains, mirrors, and decorative items.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interior Design Process -->
+    <h2>5. Interior Design Process</h2>
+    <ol class="list-group list-group-numbered mb-4">
+        <li class="list-group-item">Requirement Analysis: Purpose, budget, and preferences</li>
+        <li class="list-group-item">Concept Development: Mood boards, themes, and style direction</li>
+        <li class="list-group-item">Space Planning: Layout rooms, furniture, circulation paths, and lighting</li>
+        <li class="list-group-item">Design Drafts: 2D and 3D sketches for visualization</li>
+        <li class="list-group-item">Material & Furniture Selection: Finishes, fabrics, furniture, accessories</li>
+        <li class="list-group-item">Execution & Supervision: Implement designs and coordinate contractors</li>
+        <li class="list-group-item">Final Touches: Styling, decorating, and adjustments</li>
+    </ol>
+
+    <!-- Popular Styles -->
+    <h2>6. Popular Interior Design Styles</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Modern: Clean lines, minimalistic, neutral colors</li>
+        <li class="list-group-item">Contemporary: Trend-driven, bold contrasts, mix of textures</li>
+        <li class="list-group-item">Traditional: Classic furniture, warm colors, ornate details</li>
+        <li class="list-group-item">Industrial: Exposed bricks, metal, raw textures</li>
+        <li class="list-group-item">Scandinavian: Simple, functional, light colors, natural materials</li>
+        <li class="list-group-item">Minimalist: Less clutter, monochrome colors, functional furniture</li>
+        <li class="list-group-item">Bohemian: Vibrant colors, patterns, eclectic decor</li>
+    </ul>
+
+    <!-- Materials Used -->
+    <h2>7. Materials Commonly Used</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z12.jpeg' %}" alt="Wood" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Wood</h5>
+                    <p>Flooring, furniture, wall panels.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z16.jpeg' %}" alt="Metal" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Metal</h5>
+                    <p>Fixtures, furniture, railings.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z14.jpeg' %}" alt="Glass" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Glass</h5>
+                    <p>Partitions, windows, tabletops, mirrors.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z15.jpeg' %}" alt="Stone & Marble" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Stone & Marble</h5>
+                    <p>Countertops, flooring, accent walls.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Trends -->
+    <h2>8. Modern Trends</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Smart homes: Automated lighting, blinds, climate control</li>
+        <li class="list-group-item">Sustainable design: Eco-friendly materials, energy-efficient appliances</li>
+        <li class="list-group-item">Multipurpose spaces: Flexible furniture and modular layouts</li>
+        <li class="list-group-item">Biophilic design: Integrating plants and natural elements</li>
+        <li class="list-group-item">Minimalist decor: Focus on functionality and aesthetics</li>
+    </ul>
+
+    <!-- Importance -->
+    <h2>9. Importance of Interior Design</h2>
+    <p>Interior design improves quality of life, maximizes space utilization, enhances productivity in workplaces, creates visually pleasing environments, adds property value, and reflects personal taste or brand identity.</p>
+</div>
+{% endblock %}

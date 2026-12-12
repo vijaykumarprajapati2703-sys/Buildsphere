@@ -1,0 +1,74 @@
+{% extends 'homeownerbase.html'%}
+{% load  static %}
+
+{% block homeowner %}
+<h1>My project</h1>
+<div class="table-responsive">
+
+    <table class="table">
+        <tr>
+
+            <th>S.No.</th>
+            <th>Project Name</th>
+            <th>Duration(IN days)</th>
+            <th>Budget</th>
+            <th>Location</th>
+            <th>Progress(in %)</th>
+            <th>Status</th>
+            <th>Plot size</th>
+            <th>House type</th>
+            <th>NO.of Floors</th>
+            <th>Basement</th>
+            <th>Parking</th>
+            <th>Bedroom's</th>
+            <th>Bathroom's</th>
+            <th>Kitchen</th>
+            <th>Additional Rooms</th>
+            <th>Outdoor Area</th>
+            <th>Gallery</th>
+            <th>Actions</th>
+
+        </tr>
+
+        {% for p in projects %}
+
+            <tr>
+
+                <td>{{forloop.counter}}</td>
+                <td>{{p.projectname}}</td>
+                <td>{{p.duration}}</td>
+                <td>{{p.budget}}</td>
+                <td>{{p.location}}</td>
+                <td>{{p.progress}}</td>
+                <td>{{p.status}}</td>
+                
+                <td>{{p.plot_size}}</td>
+                <td>{{p.house_type}}</td>
+                <td>{{p.num_floors}}</td>
+                <td>{{p.basement}}</td>
+                <td>{{p.parking_required}}</td>
+                <td>{{p.bedrooms}}</td>
+                <td>{{p.bathrooms}}</td>
+                <td>{{p.kitchen_each_floor}}</td>
+                <td>{{p.additional_rooms}}</td>
+                <td>{{p.outdoor_areas}}</td>
+                <td>
+                    {% for img in p.gallery_images.all %}
+                    <a href="{{ img.image.url }}" target="_blank"><img src="{{ img.image.url }}" alt="" height="45" style="margin:2px; border-radius:4px;"></a>
+                    {% empty %}
+                    <span class="text-muted">No photos</span>
+                    {% endfor %}
+                </td>
+
+                <td><a href="{% url 'homeownerviewapplications' id=p.id %}" class="btn btn-success">Views Contractor Applications</a></td>
+                            </tr>
+
+        {% endfor %}
+
+
+
+
+    </table>
+
+</div>
+{% endblock%}

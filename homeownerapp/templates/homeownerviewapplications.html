@@ -1,0 +1,86 @@
+{% extends 'homeownerbase.html'%}
+{% load static %}
+
+{% block homeowner %}
+
+
+<h3>Applications for {{project.projectname}}</h3>
+
+<div class="table-responsive">
+<table class="table">
+
+    <tr>
+        <th>S.No</th>
+
+        <th>Contractor Name</th>
+        <th>Proposal</th>
+        <th>Design</th>
+        <th>Estimated budget</th>
+        <th>Estimated Duration</th>
+        <th>Status</th>
+        <th>Subbimated At</th>
+        <th>Action</th>
+
+    </tr>
+    {% for a in applications %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+
+        <td>{{a.contractor.name}}</td>
+        <td title="{{ a.proposal_text }}">{{ a.proposal_text|truncatewords:15 }}</td>
+        <td>
+
+            {% if a.design_file %}
+
+            <a href="{{a.design_file.url}}" target="_blank" class="btn btn-primary">View</a>
+            {% else %}
+            No Design file
+            {% endif %}
+        </td>
+        <td>{{a.estimated_budget}}</td>
+        <td>{{a.estimated_duration}}</td>
+        <td>
+            {% if a.status == 'pending' %}
+            <span class="btn btn-warning btn-sm">Pending</span>
+            {% elif a.status == 'approved' %}
+            <span class="btn btn-success btn-sm">Approved</span>
+            {% elif a.status == 'rejected' %}
+            <span class="btn btn-danger btn-sm">Rejected</span>
+            {% else %}
+            {{ a.status }}
+            {% endif%}
+
+
+        </td>
+
+        <td>{{a.submitted_at}}</td>
+        <td>
+           {% if project.contractor %}
+           
+           Assigned to {{ project.contractor.name}} 
+           {% elif a.status == 'rejected' %}
+           <span class="btn btn-danger"> Rejected</span>
+           {% elif a.status == 'approved' %}
+           <span class="btm btm-success">Approved</span>
+           {% else%}
+            
+            
+            
+            <a href=" {% url 'approveapp' id=a.id %}" class="btn btn-success">Approved</a>
+        
+        <a href="{% url 'rejectapp' id=a.id %}" class="btn btn-danger">Rejected</a>
+        {% endif %}
+
+    </td>
+    </tr>
+
+
+
+    {% endfor %}
+
+
+</table>
+</div>
+
+
+{% endblock%}

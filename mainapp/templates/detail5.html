@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Architectural Design
+{% endblock %}
+
+{% block main %}
+<style>
+/* General Container */
+.container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Headings */
+h1, h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #f8f9fa;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Icon Images */
+.card img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card img:hover {
+    transform: scale(1.2);
+}
+
+/* Card Body Text */
+.card-body h5 {
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #0D6EFD;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Lists */
+.list-group-item {
+    border: none;
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.list-group-item:hover {
+    background: #e7f1ff;
+    transform: translateX(5px);
+}
+</style>
+
+<div class="container my-5">
+    <h1>Architectural Design</h1>
+
+    <!-- Objectives -->
+    <h2>1. Objectives</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Create functional spaces that meet user needs</li>
+        <li class="list-group-item">Ensure structural safety and compliance with building codes</li>
+        <li class="list-group-item">Optimize space utilization and circulation</li>
+        <li class="list-group-item">Enhance aesthetic appeal and identity of buildings</li>
+        <li class="list-group-item">Incorporate sustainable and energy-efficient solutions</li>
+        <li class="list-group-item">Reflect cultural, social, and environmental context</li>
+    </ul>
+
+    <!-- Types -->
+    <h2>2. Types of Architectural Design</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z25.jpeg' %}" alt="Residential Architecture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Residential Architecture</h5>
+                    <p>Homes, villas, apartments, focused on comfort, safety, and efficient space utilization.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z26.jpeg' %}" alt="Commercial Architecture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Commercial Architecture</h5>
+                    <p>Offices, malls, hotels, restaurants designed for business functionality and brand image.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z27.jpeg' %}" alt="Institutional Architecture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Institutional Architecture</h5>
+                    <p>Schools, hospitals, libraries focusing on accessibility, safety, and functional layouts.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z28.jpeg' %}" alt="Industrial Architecture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Industrial Architecture</h5>
+                    <p>Factories, warehouses, and manufacturing units focusing on workflow efficiency and structural durability.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z29.jpeg' %}" alt="Landscape Architecture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Landscape Architecture</h5>
+                    <p>Parks, gardens, urban plazas integrating sustainability and aesthetic beauty.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <img src="{% static 'img/z30.jpeg' %}" alt="Sustainable Architecture" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Sustainable Architecture</h5>
+                    <p>Environmentally responsible buildings with energy efficiency and green features.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Principles -->
+    <h2>3. Principles of Architectural Design</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Functionality: Efficiently serve intended purpose</li>
+        <li class="list-group-item">Form & Aesthetics: Visually appealing and cohesive</li>
+        <li class="list-group-item">Balance: Symmetry, asymmetry, or visual equilibrium</li>
+        <li class="list-group-item">Proportion & Scale: Correct sizing of spaces and elements</li>
+        <li class="list-group-item">Sustainability: Energy efficiency and resource conservation</li>
+        <li class="list-group-item">Safety: Structural integrity and accessibility</li>
+        <li class="list-group-item">Contextual Relevance: Harmony with cultural, historical, and environmental context</li>
+    </ul>
+
+    <!-- Process -->
+    <h2>4. Architectural Design Process</h2>
+    <ol class="list-group list-group-numbered mb-4">
+        <li class="list-group-item">Requirement Analysis: Client needs, budget, and site constraints</li>
+        <li class="list-group-item">Conceptual Design: Initial sketches, layout ideas, and design themes</li>
+        <li class="list-group-item">Schematic Design: 2D & 3D floor plans, elevations, preliminary drawings</li>
+        <li class="list-group-item">Design Development: Detailed plans including materials and finishes</li>
+        <li class="list-group-item">Construction Documentation: Technical drawings and permit submission</li>
+        <li class="list-group-item">Construction & Supervision: On-site implementation with quality control</li>
+        <li class="list-group-item">Post-Construction Evaluation: Final inspection, feedback, and adjustments</li>
+    </ol>
+
+    <!-- Materials -->
+    <h2>5. Common Materials</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z31.jpeg' %}" alt="Concrete & Cement" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Concrete & Cement</h5>
+                    <p>Foundations, columns, walls, and floors.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z32.jpeg' %}" alt="Steel & Iron" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Steel & Iron</h5>
+                    <p>Structural frames, reinforcements, and facades.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z33.jpeg' %}" alt="Glass" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Glass</h5>
+                    <p>Windows, curtain walls, and skylights.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="card">
+                <img src="{% static 'img/z34.jpeg' %}" alt="Wood & Timber" style="height: 150px; width: 600px;">
+                <div class="card-body">
+                    <h5>Wood & Timber</h5>
+                    <p>Flooring, paneling, furniture, and roofing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trends -->
+    <h2>6. Modern Trends</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item">Sustainable & Green Buildings: Energy-efficient systems, green roofs</li>
+        <li class="list-group-item">Smart Buildings: Automated lighting, climate control, and security</li>
+        <li class="list-group-item">Minimalist Design: Clean lines and uncluttered spaces</li>
+        <li class="list-group-item">Adaptive Reuse: Renovating old buildings for new purposes</li>
+        <li class="list-group-item">Mixed-Use Development: Combining residential, commercial, and recreational spaces</li>
+        <li class="list-group-item">Parametric Design: Computational tools for complex, optimized forms</li>
+    </ul>
+
+    <!-- Importance -->
+    <h2>7. Importance</h2>
+    <p>Architectural design enhances functionality, ensures safety, adds aesthetic value, promotes sustainability, increases property value, and reflects cultural and personal identity.</p>
+</div>
+{% endblock %}

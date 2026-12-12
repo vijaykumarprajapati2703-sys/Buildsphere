@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+  body {
+    background: linear-gradient(135deg, #0F172A, #0D6EFD);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .otp-card {
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+    padding: 40px 30px;
+    color: #fff;
+  }
+  .brand-logo {
+    display: block;
+    margin: 0 auto 20px;
+  }
+  .text-shadow {
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+  }
+  .form-control {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    letter-spacing: 6px;
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .form-control::placeholder {
+    color: #ddd;
+    letter-spacing: normal;
+    font-size: 1rem;
+  }
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-5 mt-5 mb-5">
+      <div class="card otp-card">
+        <div class="text-center">
+          <img src="{% static 'img/BuildSphere_badge_full.png' %}" alt="Logo" style="height: 150px;" class="brand-logo">
+          <h2 class="fw-bold text-shadow">Verify Your Email</h2>
+          <p class="mb-4">
+            {% if purpose == 'login' %}
+              We've sent a 6-digit login code to <strong>{{ email }}</strong>.
+            {% elif purpose == 'reset' %}
+              We've sent a 6-digit password reset code to <strong>{{ email }}</strong>.
+            {% else %}
+              We've sent a 6-digit verification code to <strong>{{ email }}</strong>.
+            {% endif %}
+          </p>
+        </div>
+
+        {% if messages %}
+          {% for m in messages %}
+            <div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show" role="alert">
+              {{ m }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="otp" class="form-label fw-bold">Enter OTP</label>
+            <input type="text" name="otp" id="otp" class="form-control" placeholder="000000"
+                   maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required autofocus>
+          </div>
+          <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow">Verify</button>
+        </form>
+
+        <form method="POST" action="{% if purpose == 'login' %}{% url 'resend_login_otp' %}{% elif purpose == 'reset' %}{% url 'resend_reset_otp' %}{% else %}{% url 'resend_register_otp' %}{% endif %}" class="mt-3">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-link text-info w-100">Didn't get a code? Resend</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
